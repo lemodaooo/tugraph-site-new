@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEMO:Movie</title><link rel="stylesheet" href="../../docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>DEMO:Movie</h1></header>
+<blockquote>
+<p>This document mainly introduces the usage of the movie demo.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1modeling-and-data-import">1.Modeling and Data Import<a href="#1modeling-and-data-import" class="hash-link" aria-label="1.Modeling and Data Import的直接链接" title="1.Modeling and Data Import的直接链接">​</a></h2>
+<p>After logging in, click &quot;Create Graph Project&quot;, select the movie dataset, fill in the graph project configuration, and the system will automatically complete the creation of the Movie scenario graph project.Other scenarios can also be created in the same manner.</p>
+<p>Movie：</p>
+<img decoding="async" src="/docs-assets/images/tugraph-web-static.oss-cn-beijing.aliyuncs.com/%E6%96%87%E6%A1%A3/1.Guide/2.quick-start.png" alt="movie_schema" style="zoom:25%" class="img_ev3q">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Label</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>movie</td><td>Vertex</td><td>Represents a specific movie, such as &quot;Forrest Gump&quot;.</td></tr><tr><td>person</td><td>Vertex</td><td>Represents a person, who may be an actor, director, or screenwriter for a movie.</td></tr><tr><td>genre</td><td>Vertex</td><td>Represents the genre of a movie, such as drama, horror.</td></tr><tr><td>keyword</td><td>Vertex</td><td>Represents some keywords related to the movie, such as &quot;save the world&quot;, &quot;virtual reality&quot;, &quot;subway&quot;.</td></tr><tr><td>user</td><td>Vertex</td><td>Represents a user who watches movies.</td></tr><tr><td>produce</td><td>Edge</td><td>Represents the relationship between the producer of a movie.</td></tr><tr><td>acted_in</td><td>Edge</td><td>Represents the relationship between actors and the movies they have appeared in.</td></tr><tr><td>direct</td><td>Edge</td><td>Represents the relationship between a movie and its director.</td></tr><tr><td>write</td><td>Edge</td><td>Represents the screenwriting relationship of a movie.</td></tr><tr><td>has_genre</td><td>Edge</td><td>Represents the genre classification of a movie.</td></tr><tr><td>has_keyword</td><td>Edge</td><td>Represents some keywords of a movie, which are more specific labels for classification.</td></tr><tr><td>rate</td><td>Edge</td><td>Represents the rating given by a user to a movie.</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2query-examples">2.Query Examples<a href="#2query-examples" class="hash-link" aria-label="2.Query Examples的直接链接" title="2.Query Examples的直接链接">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="21example-one">2.1.Example One<a href="#21example-one" class="hash-link" aria-label="2.1.Example One的直接链接" title="2.1.Example One的直接链接">​</a></h3>
+<p>Query all actors of the movie &#x27;Forrest Gump&#x27; and return the subgraph composed of the movie and the actors.</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">MATCH (m:movie {title: &#x27;Forrest Gump&#x27;})&lt;-[:acted_in]-(a:person) RETURN a, m</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="22example-two">2.2.Example Two<a href="#22example-two" class="hash-link" aria-label="2.2.Example Two的直接链接" title="2.2.Example Two的直接链接">​</a></h3>
+<p>Query all actors of the movie &#x27;Forrest Gump&#x27; and list the roles they played in the movie.</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">MATCH (m:movie {title: &#x27;Forrest Gump&#x27;})&lt;-[r:acted_in]-(a:person) RETURN a.name,r.role</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="23example-three">2.3.Example Three<a href="#23example-three" class="hash-link" aria-label="2.3.Example Three的直接链接" title="2.3.Example Three的直接链接">​</a></h3>
+<p>Query all movies rated below 3 by Michael.</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">MATCH (u:user {login: &#x27;Michael&#x27;})-[r:rate]-&gt;(m:movie) WHERE r.stars &lt; 3 RETURN m.title, r.stars</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="24example-four">2.4.Example Four<a href="#24example-four" class="hash-link" aria-label="2.4.Example Four的直接链接" title="2.4.Example Four的直接链接">​</a></h3>
+<p>Query users who have the same dislike of movies as Michael, where the standard for dislike is a rating of less than three.</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">MATCH (u:user {login: &#x27;Michael&#x27;})-[r:rate]-&gt;(m:movie)&lt;-[s:rate]-(v) WHERE r.stars &lt; 3 AND s.stars &lt; 3 RETURN u, m, v</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="25example-five">2.5.Example Five<a href="#25example-five" class="hash-link" aria-label="2.5.Example Five的直接链接" title="2.5.Example Five的直接链接">​</a></h3>
+<p>Recommend movies to Michael by first finding users who dislike the same movies as Michael, and then filtering out the movies that these users like.</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">MATCH (u:user {login: &#x27;Michael&#x27;})-[r:rate]-&gt;(m:movie)&lt;-[s:rate]-(v)-[r2:rate]-&gt;(m2:movie) WHERE r.stars &lt; 3 AND s.stars &lt; 3 AND r2.stars &gt; 3 RETURN u, m, v, m2</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="26example-six">2.6.Example Six<a href="#26example-six" class="hash-link" aria-label="2.6.Example Six的直接链接" title="2.6.Example Six的直接链接">​</a></h3>
+<p>Query the movies that Michael&#x27;s friends like.</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">MATCH (u:user {login: &#x27;Michael&#x27;})-[:is_friend]-&gt;(v:user)-[r:rate]-&gt;(m:movie) WHERE r.stars &gt; 3 RETURN u, v, m</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="27example-seven">2.7.Example Seven<a href="#27example-seven" class="hash-link" aria-label="2.7.Example Seven的 直接链接" title="2.7.Example Seven的直接链接">​</a></h3>
+<p>By querying the movies that people who gave &#x27;Forrest Gump&#x27; a high rating also like, recommend similar movies to users who like &#x27;Forrest Gump&#x27;.</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">MATCH (m:movie {title:&#x27;Forrest Gump&#x27;})&lt;-[r:rate]-(u:user)-[r2:rate]-&gt;(m2:movie) WHERE r.stars&gt;3 AND r2.stars&gt;3 RETURN m, u,m2</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

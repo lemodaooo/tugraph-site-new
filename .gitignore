@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+
+# Temporary files
+.tmp-*
+*.tmp
+*.tmp.*
+
+# IDE
+.cursor/
+.idea/
+.vscode/
+
+# Build temp
+workspace-temp/
+
+# Package files
+*.tgzvideo/*.mp4
+video/*.mov
+video/*.mp4

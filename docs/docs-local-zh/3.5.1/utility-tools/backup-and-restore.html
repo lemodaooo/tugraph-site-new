@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>备份恢复</title><link rel="stylesheet" href="docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>备份恢复</h1></header>
+<blockquote>
+<p>此文档主要介绍 TuGraph 的数据备份和恢复功能。</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1数据备份">1.数据备份<a href="#1数据备份" class="hash-link" aria-label="1.数据备份的直接链接" title="1.数据备份的直接链接">​</a></h2>
+<p>TuGraph 可以通过 <code>lgraph_backup</code> 工具来进行数据备份。
+<code>lgraph_backup</code> 工具可以将一个 TuGraph 数据库中的数据备份到另一个目录下，它的用法如下：</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">$ lgraph_backup -s {source_dir} -d {destination_dir} -c {true/false}</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>其中：</p>
+<ul>
+<li><code>-s {source_dir}</code> 指定需要备份的数据库（源数据库）所在目录。</li>
+<li><code>-d {destination_dir}</code> 指定备份文件（目标数据库）所在目录。
+如果目标数据库不为空，<code>lgraph_backup</code> 会提示是否覆盖该数据库。</li>
+<li><code>-c {true/false}</code> 指明是否在备份过程中进行 compaction。
+compaction 能使产生的备份文件更紧凑，但备份时间也会变长。该选项默认为 <code>true</code>。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2数据恢复">2.数据恢复<a href="#2数据恢复" class="hash-link" aria-label="2.数据恢复的直接链接" title="2.数据恢复的直接链接">​</a></h2>
+<p>使用<code>lgraph_backup</code> 工具得到的目标数据库<code>{destination_dir}</code>备份了源数据库
+<code>{source_dir}</code>的所有子图，但不包含HA集群的raft信息，从而保证服务和集群能
+以备份数据库成功重启并与源数据库的数据一致。使用如下命令可以用备份数据库重启服务，
+在服务启动时会恢复所有子图的存储过程，保证备份服务和原服务完全一致。</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">$ lgraph_server -c lgraph.json --directory {destination_dir} -d start</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>其中：</p>
+<ul>
+<li><code>-d {destination_dir}</code> 指定备份文件（目标数据库）所在目录。</li>
+</ul></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Tugraph Running</title><link rel="stylesheet" href="../docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>Tugraph Running</h1></header>
+<blockquote>
+<p>This document describes the operation mode of the TuGraph service, starting, stopping, and restarting operations.And TuGraph&#x27;s service configuration parameters, configuration file format, and command-line configuration parameters.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1-prerequisites">1. Prerequisites<a href="#1-prerequisites" class="hash-link" aria-label="1. Prerequisites的直接链接" title="1. Prerequisites的直接链接">​</a></h2>
+<p>TuGraph has the following prerequisites for its execution: a correct <a href="/#/docs/installation&amp;running/environment" target="_top">installation of TuGraph</a>.</p>
+<p>TuGraph execution requires ensuring that the library file &quot;liblgraph.so&quot; is located in the environment variable LD_LIBRARY_PATH.</p>
+<p>The user running the TuGraph process does not need superuser privileges. However, they need read permissions for the configuration file (usually lgraph.json) and any files referenced within it. Additionally, they should have write permissions for data folders, log files, etc.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2the-operation-mode">2.The operation mode<a href="#2the-operation-mode" class="hash-link" aria-label="2.The operation mode的直接链接" title="2.The operation mode的直接链接">​</a></h2>
+<p>TuGraph can be started as a normal process in the foreground or as a daemon in the background.</p>
+<p>When running as a normal process, TuGraph can print logs directly to the terminal, which is handy when debugging server configurations. However, because the foreground process is terminated after the terminal exits, the user must ensure that the terminal remains open while the TuGraph server is running. In daemon mode, on the other hand, the TuGraph server can continue to run even if the terminal that started it exits. If TuGraph needs to run for a long time, it is recommended to start the TuGraph server in daemon mode.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="21running-a-normal-process">2.1.Running a normal process<a href="#21running-a-normal-process" class="hash-link" aria-label="2.1.Running a normal process的直接链接" title="2.1.Running a normal process的直接链接">​</a></h3>
+<p>The <code>lgraph_server -d run</code> command runs TuGraph as a normal process. Normal processes depend on the command line terminal, so when the terminal ends, the TuGraph process is automatically terminated. Normal process mode with <code>--log_dir &quot;&quot;</code> can output the process log directly to the terminal, so it is easier to debug.Note: When not using the <code>-d run</code> command, the default behavior is to run as a normal process.</p>
+<p>The default path for lgraph_server is: /usr/local/bin/lgraph_server.</p>
+<p>The default path for lgraph.json is: /usr/local/etc/lgraph.json.</p>
+<p>Start the command：</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">$ ./lgraph_server -d run -c lgraph.json --log_dir &quot;&quot;</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>or:</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">$ ./lgraph_server -c lgraph.json --log_dir &quot;&quot;</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Example of running output in normal mode：</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">**********************************************************************</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">*                  TuGraph Graph Database v4.3.2                     *</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">*                                                                    *</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">*    Copyright(C) 2018-2023 Ant Group. All rights reserved.          *</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">*                                                                    *</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">**********************************************************************</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">Server is configured with the following parameters:</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  Backup log enable:                   0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  DB directory:                        /var/lib/lgraph/data</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  HA enable:                           0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  HTTP port:                           7070</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  HTTP web dir:                        /usr/local/share/lgraph/browser-resource</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  RPC enable:                          1</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  RPC port:                            9090</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  SSL enable:                          0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  Whether the token is unlimited:      0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  audit log enable:                    0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  bind host:                           0.0.0.0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  bolt port:                           7687</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  disable auth:                        0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  durable:                             0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  log dir:                             &quot;&quot;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  log verbose:                         1</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  number of bolt io threads:           1</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  optimistic transaction:              0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  reset admin password if you forget:  0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  subprocess idle limit:               600</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  thread limit:                        0</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">[20240730 15:34:27.848783 0x00007f81bb3889c0 INFO  src/server/lgraph_server.h:78] [StateMachine] Builtin services are disabled according to ServerOptions.has_builtin_services</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">[20240730 15:34:27.849116 0x00007f81bb3889c0 INFO  src/server/lgraph_server.cpp:268] Listening for RPC on port 9090</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">[20240730 15:34:27.868819 0x00007f81bb3889c0 INFO  src/restful/server/rest_server.cpp:479] Listening for REST on port 7070</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">[20240730 15:34:27.869970 0x00006e7d435ff700 INFO  src/server/bolt_server.cpp:36] bolt server run</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">[20240730 15:34:27.870040 0x00007f81bb3889c0 INFO  src/server/lgraph_server.cpp:302] Server started.</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>In normal process mode, the user can prematurely terminate the TuGraph process by pressing &#x27;CTRL+C&#x27;.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="22run-process-daemon-mode">2.2.Run process daemon mode<a href="#22run-process-daemon-mode" class="hash-link" aria-label="2.2.Run process daemon mode的直接链接" title="2.2.Run process daemon mode的直接链接">​</a></h3>
+<p>Start the command：</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">$ ./lgraph_server -d start -c lgraph.json</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Example output from running in daemon mode:</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">Starting lgraph...</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">The service process is started at pid 12109.</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>The TuGraph server process started by this command is a daemon process that loads the relevant configuration from the file &#x27;lgraph.json&#x27;. After the server starts, it will start printing logs in a log file that can then be used to determine the status of the server.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="3service-operation">3.Service operation<a href="#3service-operation" class="hash-link" aria-label="3.Service operation的直接链接" title="3.Service operation的直接链接">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="31start-the-service">3.1.Start the service<a href="#31start-the-service" class="hash-link" aria-label="3.1.Start the service的直接链接" title="3.1.Start the service的直接链接">​</a></h3>
+<p>TuGraph needs to be started using the &#x27;lgraph_server -d start&#x27; command line. The following is an example of the command to start TuGraph:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">$ ./lgraph_server -d start -c lgraph.json</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">Starting lgraph...</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">The service process is started at pid 12109.</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>The TuGraph server process started by this command is a daemon process that loads the relevant configuration from the file &#x27;lgraph.json&#x27;. After the server starts, it will start printing logs in a log file that can then be used to determine the status of the server.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="32stop-the-service">3.2.Stop the service<a href="#32stop-the-service" class="hash-link" aria-label="3.2.Stop the service的直接链接" title="3.2.Stop the service的直接链接">​</a></h3>
+<p>You can stop the TuGraph daemon using the &#x27;kill&#x27; command and the &#x27;lgraph_server -d stop&#x27; command. Since it is possible to run multiple TuGraph server processes on the same computer, we distinguish between the different server processes using the &#x27;.pid &#x27;file, which is written to the working directory where the process was started. Therefore, you need to run the command &#x27;lgraph_server-d stop&#x27; in the same working directory to stop the correct server process.</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">user@host:~/tugraph$ ./lgraph_server -d start -c lgraph.json</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">20200508122306.378: Starting lgraph...</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">20200508122306.379: The service process is started at pid 93.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">user@host:~/tugraph$ cat ./lgraph.pid</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">93</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">user@host:~/tugraph$ ./lgraph_server -d stop -c lgraph.json</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">20200508122334.857: Stopping lgraph...</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">20200508122334.857: Process stopped.</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="33restart-the-service">3.3.Restart the service<a href="#33restart-the-service" class="hash-link" aria-label="3.3.Restart the service的直接链接" title="3.3.Restart the service的直接链接">​</a></h3>
+<p>Users can also restart the TuGraph service by &#x27;lgraph_server -d restart&#x27; :</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">$ ./lgraph_server -d restart</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">Stopping lgraph...</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">Process stopped.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">Starting lgraph...</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">The service process is started at pid 20899.</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="34switch-between-old-and-new-front-end">3.4.Switch between old and new front-end<a href="#34switch-between-old-and-new-front-end" class="hash-link" aria-label="3.4.Switch between old and new front-end的直接链接" title="3.4.Switch between old and new front-end的直接链接">​</a></h3>
+<p>To access the container and choose between the old and new versions of the frontend, modify the configuration file located at &quot;/usr/local/etc/lgraph.json&quot;. For the old version, change the value of the &quot;web&quot; parameter to &quot;/usr/local/share/lgraph/resource&quot;; for the new version, set it to &quot;/usr/local/share/lgraph/browser-resource&quot;. Once you&#x27;ve finished editing the configuration file, run the command  <code>docker restart tugraph</code> to apply the changes. Bear in mind that the new version is the default selection.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="4service-configuration">4.Service configuration<a href="#4service-configuration" class="hash-link" aria-label="4.Service configuration的直接链接" title="4.Service configuration的直接链接">​</a></h2>
+<p>The TuGraph server loads configurations from the configuration file and command line options at startup, and if different values are specified for the same option in the configuration file and command line, the value specified in the command line will be used preferentially.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="41configuration-parameters">4.1.Configuration parameters<a href="#41configuration-parameters" class="hash-link" aria-label="4.1.Configuration parameters的直接链接" title="4.1.Configuration parameters的直接链接">​</a></h3>
+<p>The parameters and their types are described as follows:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th><strong>Parameter names</strong></th><th><strong><nobr>Type</nobr></strong></th><th><strong>Instructions</strong></th></tr></thead><tbody><tr><td>directory</td><td>string</td><td>Directory where data files are stored. If the directory does not exist, it is automatically created. The default directory is /var/lib/lgraph/data.</td></tr><tr><td>durable</td><td>boolean</td><td>Whether to enable real-time persistence. Turning off persistence can reduce the disk IO overhead when writing, but data may be lost in extreme cases such as machine power failure. The default value is <code>true</code>.</td></tr><tr><td>host</td><td>string</td><td>The IP address on which the REST server listens. The default address is 0.0.0.0. Note: In HA mode, the host needs to be set to the IP address of the corresponding server and cannot be set to 0.0.0.0.</td></tr><tr><td>port</td><td>int</td><td>The Port on which the REST server listens. The default port is 7070.</td></tr><tr><td>enable_rpc</td><td>boolean</td><td>Whether to use RPC services. The default value is false.</td></tr><tr><td>rpc_port</td><td>int</td><td>Port used by RPC and HA services. The default port number is 9090.</td></tr><tr><td>bolt_port</td><td>int</td><td>Port used by Bolt Client. The default port number is 7687.</td></tr><tr><td>enable_ha</td><td>boolean</td><td>Whether to enable the HA mode. The default value is false.</td></tr><tr><td>ha_log_dir</td><td>string</td><td>HA log directory. The HA mode needs to be enabled. The default value is null.</td></tr><tr><td>verbose</td><td>int</td><td>Detail level of log output information. The value can be 0,1,2. The larger the value, the more detailed the output information. The default value is 1.</td></tr><tr><td>log_dir</td><td>string</td><td>Directory where log files are stored. The default directory is /var/log/lgraph/.</td></tr><tr><td>ssl_auth</td><td>boolean</td><td>Whether to use SSL authentication. When HTTPS is enabled, only the HTTPS service is enabled on the REST server. The default value is false.</td></tr><tr><td>web</td><td>string</td><td>The storage location for web files (including visualization components) is set by default in the directory /usr/local/share/lgraph/browser-resource. For previous older versions, this directory was situated at /usr/local/share/lgraph/resource .</td></tr><tr><td>server_cert</td><td>string</td><td>certificate file path used by the server when SSL authentication is enabled. The default path is/usr/local/etc/lgraph/server - cert.pem.</td></tr><tr><td>server_key</td><td>string</td><td>The public key file used by the server when SSL authentication is enabled. The default directory is/usr/local/etc/lgraph/server - key.pem。</td></tr><tr><td>enable_audit_log</td><td>boolean</td><td>Whether to enable audit logs. The default value is false.</td></tr><tr><td>audit_log_expire</td><td>int</td><td>When audit logs are enabled, the validity period (hours) of audit logs is automatically cleared upon timeout. If the value is 0, the logs are not cleared. The default value is 0.</td></tr><tr><td>audit_log_dir</td><td>string</td><td>Specifies the directory for storing log files when audit logs are enabled. The default directory is $directory/<em>audit_log</em>.</td></tr><tr><td>load_plugins</td><td>boolean</td><td>Import all stored procedures when starting the service. The default value is true.</td></tr><tr><td>optimistic_txn</td><td>boolean</td><td>Enable optimistic multithreaded write transactions for Cypher. The default is false.</td></tr><tr><td>disable_auth</td><td>boolean</td><td>Disable REST authentication. The default is false.</td></tr><tr><td>ha_snapshot_interval_s</td><td>int</td><td>Snapshot interval (in seconds). The default value is 604800. -1 means not to automatically generate snapshots.</td></tr><tr><td>ha_heartbeat_interval_ms</td><td>int</td><td>Heartbeat interval in milliseconds. The default value is 1000.</td></tr><tr><td>ha_node_offline_ms</td><td>int</td><td>The heartbeat times out and the interval (in milliseconds) between nodes going offline. The default value is 60000.</td></tr><tr><td>ha_node_remove_ms</td><td>int</td><td>The interval (in milliseconds) at which a node is considered completely dead and removed from the list. The default value is 120000.</td></tr><tr><td>ha_first_snapshot_start_time</td><td>string</td><td>The time when the first snapshot is taken, the format is &quot;HH:MM:SS&quot;, which means the first snapshot is taken at the next HH:MM:SS time point, and then every ha_snapshot_interval_s seconds. The default value is &quot;&quot;, which means that the first snapshot is taken randomly at any time within 0-ha_snapshot_interval_s, and then a snapshot is taken every ha_snapshot_interval_s seconds.</td></tr><tr><td>enable_ip_check</td><td>boolean</td><td>Allow IP address whitelists. The default value is false。</td></tr><tr><td>idle_seconds</td><td>int</td><td>The maximum number of seconds a child process can be idle. The default value is 600.</td></tr><tr><td>enable_backup_log</td><td>boolean</td><td>Whether to enable backup logging. The default value is false.</td></tr><tr><td>backup_log_dir</td><td>string</td><td>The directory where backup files are stored. The default value is null.</td></tr><tr><td>snapshot_dir</td><td>string</td><td>Directory where snapshot files are stored. The default value is null.</td></tr><tr><td>thread_limit</td><td>int</td><td>The maximum number of threads that can be used simultaneously. The default value is 0, which means that no restriction is imposed. The license file prevails.</td></tr><tr><td>unlimited_token</td><td>boolean</td><td>Whether to set the link token to be infinite. The default value is false and the validity period is 24 hours.</td></tr><tr><td>reset_admin_password</td><td>boolean</td><td>Whether to reset the password. The default value is false. When the value is true, the password will be reset to &quot;73@TuGraph&quot;。</td></tr><tr><td>enable_fulltext_index</td><td>boolean</td><td>Whether to enable the full-text index function, the default value is false.</td></tr><tr><td>fulltext_analyzer</td><td>string</td><td>Full-text index tokenizer type. Can be set to <code>StandardAnalyzer</code> or <code>SmartChineseAnalyzer</code>. Default is <code>StandardAnalyzer</code></td></tr><tr><td>fulltext_commit_interval</td><td>int</td><td>Full-text index data submission period, for write operations, in seconds. The default is 0, which commits immediately.</td></tr><tr><td>fulltext_refresh_interval</td><td>int</td><td>Full-text index data refresh cycle, for read operations, in seconds. The default is 0, and the latest written data can be read immediately.</td></tr><tr><td>ha_conf</td><td>string</td><td>Initialize the HA cluster according to host1:port1,host2:port2,host3:port3, the default value is empty.</td></tr><tr><td>ha_node_join_group_s</td><td>int</td><td>The waiting time for a node to try to join the high availability cluster, in seconds, the default is 10.</td></tr><tr><td>ha_bootstrap_role</td><td>int</td><td>Whether to use bootstrap to start, and the server role to start using this method, 0 means not to use bootstrap to start, 1 means to use bootstrap to start and this node is a leader, 2 means to use bootstrap to start and this node is a follower, only these 3 options. The default value is 0.</td></tr><tr><td>help</td><td>boolean</td><td>Print the help message. The default value is false.</td></tr><tr><td>browser.credential_timeout</td><td>int</td><td>Browser cache expiration time for usernames and passwords.</td></tr><tr><td>browser.retain_connection_credentials</td><td>boolean</td><td>whether the browser caches usernames and passwords..</td></tr></tbody></table>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="42server-configuration-file">4.2.Server configuration file<a href="#42server-configuration-file" class="hash-link" aria-label="4.2.Server configuration file的直接链接" title="4.2.Server configuration file的直接链接">​</a></h3>
+<p>TuGraph&#x27;s configuration file is stored in JSON format. It is recommended that most configuration be stored in configuration files and that some configuration parameters be modified only temporarily using command-line options when needed.</p>
+<p>A typical configuration file looks like this:</p>
+<div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;directory&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;/var/lib/lgraph/data&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;host&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;0.0.0.0&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;port&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token number" style="color:#36acaa">7070</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;rpc_port&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token number" style="color:#36acaa">9090</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;enable_rpc&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#36acaa">true</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;bolt_port&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token number" style="color:#36acaa">7687</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;enable_ha&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#36acaa">false</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;verbose&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token number" style="color:#36acaa">1</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;log_dir&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;/var/log/lgraph_log&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;disable_auth&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#36acaa">false</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;ssl_auth&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token boolean" style="color:#36acaa">false</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;server_key&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;/usr/local/etc/lgraph/server-key.pem&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;server_cert&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;/usr/local/etc/lgraph/server-cert.pem&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;web&quot;</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;/usr/local/share/lgraph/browser-resource&quot;</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Environment Mode</title><link rel="stylesheet" href="../docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>Environment Mode</h1></header>
+<blockquote>
+<p>This document primarily introduces the three types of environments involved in TuGraph.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1classification">1.Classification<a href="#1classification" class="hash-link" aria-label="1.Classification的直接链接" title="1.Classification的直接链接">​</a></h2>
+<p>Based on the different functionalities supported by the environments, they can be categorized into the following:</p>
+<ul>
+<li>
+<p>The compilation environment has all dependent libraries for TuGraph compilation, including all dependencies of the running environment, and can compile TuGraph source code, but does not include precompiled TuGraph executable files and library files for developers to compile source code.</p>
+</li>
+<li>
+<p>Running environment, with GCC/Java/Python environment, can run all functions of TuGraph, and can host full-text indexing, java client, c++ source code uploaded as plugin, and complete functions of python plugin, built-in TuGraph precompiled executable file and library files for customers to install and use directly without compiling source code.</p>
+</li>
+<li>
+<p>Simplified operating environment, which is approximately equivalent to a bare system plus precompiled TuGraph. It can only run the basic functions of TuGraph. There is no C++ plugin to compile and run, only so upload, no full-text index, and no python plugin. It is for quick setup and trial use.
+After compiling TuGraph, all the required dependencies are packaged together in the form of .a files, eliminating the need for unnecessary additional dependencies during runtime. However, since TuGraph supports stored procedures, which involve compiling C++ code on the server, the required compilers still need to be present in the environment.</p>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2system-library">2.System Library<a href="#2system-library" class="hash-link" aria-label="2.System Library的直接链接" title="2.System Library的直接链接">​</a></h2>
+<p>For the three types of environments, the required system libraries, excluding the TuGraph runtime package, are as follows:</p>
+<ul>
+<li>
+<p>Compilation Environment: It includes GCC, Python, Java compilers, as well as libraries such as ANTLR4 and Pybind11. Please refer to the tugraph-compile-*-Dockerfile for more details.</p>
+</li>
+<li>
+<p>Runtime Environment: The main dependencies introduced by stored procedures include GCC, Boost, CMake, and others. Please refer to the tugraph-runtime-*-Dockerfile for more details.</p>
+</li>
+<li>
+<p>Mini-Runtime Environment: There are no additional system library dependencies. Please refer to the tugraph-mini-runtime-*-Dockerfile for more details.</p>
+</li>
+</ul></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

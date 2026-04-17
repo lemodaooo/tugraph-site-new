@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Architecture</title><link rel="stylesheet" href="../docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>Architecture</h1></header>
+<blockquote>
+<p>This document mainly introduces the product architecture of TuGraph.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1introduction">1.Introduction<a href="#1introduction" class="hash-link" aria-label="1.Introduction的直接链接" title="1.Introduction的直接链接">​</a></h2>
+<p><img decoding="async" alt="Architecture" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/architecture-en-6f0f1b61b5aa56a47aa991d2cdd3b41a.png" width="1074" height="522" class="img_ev3q"></p>
+<p>The following diagram shows the overall architecture of an enterprise-level graph database from the perspective of functional modules, using TuGraph as an example, from bottom to top:</p>
+<ul>
+<li>Software and hardware environment. This involves the development and use environment of the graph database. TuGraph is mainly developed based on the underlying C++ language, and is compatible with most operating systems and CPUs on the market.</li>
+<li>Storage layer, including the KV storage layer and the graph storage layer. The storage layer needs to support various functions required by the calculation layer.</li>
+<li>Calculation layer. The calculation layer should include the graph transaction engine, graph analysis engine, and graph neural network engine. It also includes a variety of programming interfaces provided by the server, including descriptive query language Cypher, stored procedures, and so on.</li>
+<li>Client. The client SDK should support multiple languages such as Java, Python, and C++, and also support command-line interaction. The Browser and Explorer reduce the threshold for using the graph database through web-based interaction.</li>
+<li>In terms of ecological tools, it covers the development, operation, and management links of enterprise-level graph databases, improving usability.</li>
+</ul></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

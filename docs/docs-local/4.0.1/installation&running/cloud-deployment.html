@@ -1,0 +1,200 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Cloud Deployment</title><link rel="stylesheet" href="../docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>Cloud Deployment</h1></header>
+<blockquote>
+<p>This document mainly introduces the cloud deployment of TuGraph, and you can also refer to the<a href="https://aliyun-computenest.github.io/quickstart-tugraph/" target="_blank" rel="noopener noreferrer">Alibaba Cloud ComputeNest deployment document.</a>。</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1introduction">1.Introduction<a href="#1introduction" class="hash-link" aria-label="1.Introduction的直接链接" title="1.Introduction的直接链接">​</a></h2>
+<p>TuGraph (tugraph.antgroup.com) is a high-performance graph database of Alibaba Group. TuGraph provides community version services on ComputeNest, so you can quickly deploy TuGraph services on ComputeNest and achieve operation and maintenance monitoring, thereby building your own graph application. This document introduces how to open TuGraph community version services on ComputeNest, as well as deployment process and usage instructions.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2instance-description">2.Instance Description<a href="#2instance-description" class="hash-link" aria-label="2.Instance Description的直接链接" title="2.Instance Description的直接链接">​</a></h2>
+<p>TuGraph is deployed as a community open source version, and the source code can be found in the Github Repo. Currently, the available instance specifications are as follows:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Instance Family</th><th>vCPU and Memory</th><th>System Disk</th><th>Public Bandwidth</th></tr></thead><tbody><tr><td>ecs.r7a.xlarge</td><td>AMD Memory r7a, 4vCPU 32GiB</td><td>ESSD Cloud Disk 200GiB PL0</td><td>Fixed bandwidth of 1Mbps</td></tr><tr><td>ecs.r6.xlarge</td><td>Memory r6, 4vCPU 32GiB</td><td>ESSD Cloud Disk 200GiB PL0</td><td>Fixed bandwidth of 1Mbps</td></tr></tbody></table>
+<p>Estimated costs can be seen in real time when creating instances (currently free). If you need more specifications or other services (such as cluster high availability requirements, enterprise-level support services, etc.), please contact us at <a href="mailto:tugraph@service.alipay.com" target="_blank" rel="noopener noreferrer">tugraph@service.alipay.com</a>.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="3deployment-process">3.Deployment Process<a href="#3deployment-process" class="hash-link" aria-label="3.Deployment Process的直接链接" title="3.Deployment Process的直接链接">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="31preparation">3.1.Preparation<a href="#31preparation" class="hash-link" aria-label="3.1.Preparation的直接链接" title="3.1.Preparation的直接链接">​</a></h3>
+<p>Before starting to use, you need an Alibaba Cloud account to access and create resources such as ECS and VPC.</p>
+<ul>
+<li>If you use a personal account, you can directly create a service instance.</li>
+<li>If you create a service instance using a RAM user and use Alibaba Cloud ComputeNest for the first time:
+<ul>
+<li>Before creating a service instance, you need to add permissions for the corresponding resources to the account of the RAM user. For detailed operations on adding RAM permissions, please see Grant RAM user permissions. The required permissions are shown in the following table.</li>
+<li>Authorization to create associated roles is also required. Refer to the following figure and select Agree to authorize and create associated roles.</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Permission Policy Name</th><th>Remark</th></tr></thead><tbody><tr><td>AliyunECSFullAccess</td><td>Permissions for managing cloud server services (ECS)</td></tr><tr><td>AliyunVPCFullAccess</td><td>Permissions for managing Virtual Private Cloud (VPC)</td></tr><tr><td>AliyunROSFullAccess</td><td>Permissions for managing Resource Orchestration Service (ROS)</td></tr><tr><td>AliyunComputeNestUserFullAccess</td><td>Permissions for managing ComputeNest services (ComputeNest) on the user side</td></tr><tr><td>AliyunCloudMonitorFullAccess</td><td>Permissions for managing Alibaba Cloud Monitor (CloudMonitor)</td></tr></tbody></table>
+<p><img decoding="async" alt="Cloud Deployment" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/cloud-deployment-1-6de73b2cfb5fe70e92e5e3435ad8574f.png" width="2390" height="612" class="img_ev3q"></p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="32deployment-entrance">3.2.Deployment Entrance<a href="#32deployment-entrance" class="hash-link" aria-label="3.2.Deployment Entrance的直接链接" title="3.2.Deployment Entrance的直接链接">​</a></h3>
+<p>You can search in Alibaba Cloud ComputeNest, or quickly access it through the following deployment link.</p>
+<p><a href="https://computenest.console.aliyun.com/user/cn-hangzhou/serviceInstanceCreate?ServiceId=service-7b50ea3d20e643da95bf&amp;&amp;isTrial=true" target="_blank" rel="noopener noreferrer">Deployment Link</a></p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="33apply-for-trial-use">3.3.Apply for Trial Use<a href="#33apply-for-trial-use" class="hash-link" aria-label="3.3.Apply for Trial Use的直接链接" title="3.3.Apply for Trial Use的直接链接">​</a></h3>
+<p>Before formal trial use, you need to apply for trial use, fill in the information as prompted, and create the TuGraph service after passing the review.</p>
+<p><img decoding="async" alt="Apply for Trial Use" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/cloud-deployment-2-2424fad73dbcd8267de47772bd60d29f.png" width="2071" height="949" class="img_ev3q"></p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="34create-tugraph-service">3.4.Create TuGraph Service<a href="#34create-tugraph-service" class="hash-link" aria-label="3.4.Create TuGraph Service的直接链接" title="3.4.Create TuGraph Service的直接链接">​</a></h3>
+<h4 class="anchor anchorWithStickyNavbar_LWe7" id="341parameter-list">3.4.1.Parameter List<a href="#341parameter-list" class="hash-link" aria-label="3.4.1.Parameter List的直接链接" title="3.4.1.Parameter List的直接链接">​</a></h4>
+<p>During the process of creating a service instance, you need to configure the parameter list of the service instance information. The specific parameters are as follows.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Parameter Group</th><th>Parameter Item</th><th>Example</th><th>Description</th></tr></thead><tbody><tr><td>Service Instance Name</td><td>N/A</td><td>test</td><td>The name of the instance.</td></tr><tr><td>Region</td><td>N/A</td><td>China East 1 (Hangzhou)</td><td>Select the region of the service instance. It is recommended to select nearby regions to obtain better network latency.</td></tr><tr><td>Payment Type Configuration</td><td>Payment Type</td><td>Pay-As-You-Go</td><td>For free use, please select Pay-As-You-Go.</td></tr><tr><td>Availability Zone Configuration</td><td>Deployment Area</td><td>Availability ZoneI</td><td>Different available zones under the region, ensure that the instance is not empty.</td></tr><tr><td>Select Existing Basic Resource Configuration</td><td>VPC ID</td><td>vpc-xxx</td><td>Select the ID of the Virtual Private Cloud according to the actual situation.</td></tr><tr><td>Select Existing Basic Resource Configuration</td><td>Switch ID</td><td>vsw-xxx</td><td>Select the Switch ID according to the actual situation. If the Switch ID cannot be found, try switching the region and available zone.</td></tr><tr><td>ECS Instance Configuration</td><td>Instance Type</td><td>ecs.r6.xlarge</td><td>Currently supports ecs.r6.xlarge and ecs.r7a.xlarge specifications.</td></tr><tr><td>ECS Instance Configuration</td><td>Instance Password</td><td>**</td><td>Set the instance password. Length of 8-30 characters, must include three items (uppercase letters, lowercase letters, numbers, special characters in ()`~!@#$%^&amp;*_-+={}[]:;&#x27;&lt;&gt;,.?/).</td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+<h4 class="anchor anchorWithStickyNavbar_LWe7" id="342specific-steps">3.4.2.Specific Steps<a href="#342specific-steps" class="hash-link" aria-label="3.4.2.Specific Steps的直接链接" title="3.4.2.Specific Steps的直接链接">​</a></h4>
+<p>The creation of the service is carried out according to the following steps, refer to the figure below:</p>
+<ul>
+<li>Create an instance name, such as &quot;test&quot; in the figure below</li>
+<li>Select the region, such as &quot;China East 1 (Hangzhou)&quot; in the figure below</li>
+</ul>
+<p><img decoding="async" alt="Create Instance" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/cloud-deployment-3-72b2b61772400506bd9a80eb4d343017.png" width="2874" height="1066" class="img_ev3q"></p>
+<ul>
+<li>Select the instance type, currently supports ecs.r6.xlarge and ecs.r7a.xlarge specifications. If there is no model available in the list, try selecting other deployment areas.</li>
+<li>Select the model</li>
+<li>Configure the password for the instance</li>
+<li>Select the deployment area, such as &quot;Availability Zone I&quot; in the figure below</li>
+</ul>
+<p><img decoding="async" alt="Select Region" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/cloud-deployment-4-0372e82170ac8bffe6d2d02b03b0a9e2.png" width="4102" height="1242" class="img_ev3q"></p>
+<ul>
+<li>Click next to enter the order confirmation page</li>
+<li>Check the checkboxes for &quot;Permission Confirmation&quot; and &quot;Service Terms&quot;</li>
+<li>Click the green &quot;Start Free Trial&quot; button in the lower left corner to create a service instance</li>
+</ul>
+<p><img decoding="async" alt="Confirmation" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/cloud-deployment-5-f4512e5e080e0b9f6138224cc49d424e.png" width="3414" height="2180" class="img_ev3q"></p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="35start-tugraph-service">3.5.Start TuGraph Service<a href="#35start-tugraph-service" class="hash-link" aria-label="3.5.Start TuGraph Service的直接链接" title="3.5.Start TuGraph Service的直接链接">​</a></h3>
+<ul>
+<li>View the service instance: After the service instance is created successfully, it takes about 2 minutes for deployment. After the deployment is complete, you can see the corresponding service instance on the page, as shown in the figure below.</li>
+</ul>
+<p><img decoding="async" alt="View Instance" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/cloud-deployment-6-66d573e42075d2367c35e77b3330e2ac.png" width="4616" height="1264" class="img_ev3q"></p>
+<ul>
+<li>Click the service instance to access TuGraph. After entering the corresponding service instance, you can get 3 ways to
+use it on the page: web, rpc, ssh. You can also see the password of user admin on the page.</li>
+</ul>
+<p><img decoding="async" alt="Access Method" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/cloud-deployment-7-a23a6b3eff495502a4c3dcb7e92e19ca.png" width="1216" height="612" class="img_ev3q"></p>
+<ul>
+<li>Click the link of web to jump to the deployed TuGraph Web. It is recommended that novice users first use the demo to quickly get started with TuGraph.
+<ul>
+<li>First, on the TuGraph Web login page, enter the default username (admin) and the password on the page to log in, as shown in the figure below.</li>
+<li>After the login is completed, click &quot;New Instance&quot; -&gt; &quot;Create Instance&quot; in sequence, wait for the creation to be completed, and the steps in 3 will change to green in turn, and it will automatically switch to the subgraph MovieDemo1, as shown in the figure below.</li>
+</ul>
+</li>
+</ul>
+<p><img decoding="async" alt="Login" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/cloud-deployment-8-3141da1eed5c4e147ecdef322cf1c58d.png" width="1527" height="1120" class="img_ev3q">
+<img decoding="async" alt="Create Demo" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/cloud-deployment-9-8778b1296f1ca19397384c068bab67ea.png" width="1709" height="592" class="img_ev3q"></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="4common-faqs">4.Common FAQs<a href="#4common-faqs" class="hash-link" aria-label="4.Common FAQs的直接链接" title="4.Common FAQs的直接链接">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="no-available-resources-in-the-selected-deployment-area">No available resources in the selected deployment area<a href="#no-available-resources-in-the-selected-deployment-area" class="hash-link" aria-label="No available resources in the selected deployment area的直接链接" title="No available resources in the selected deployment area的直接链接">​</a></h3>
+<p>Sometimes, the selected deployment area (such as Availability Zone G) does not have available resources for the selected package, and an error will be reported as shown in the figure below.</p>
+<p><img decoding="async" alt="Deployment Error" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/cloud-deployment-10-55820cf0e6bb8fac4c2e7d548b97a1fc.png" width="596" height="544" class="img_ev3q"></p>
+<p><strong>Solution</strong>:Try selecting other regions, such as Availability Zone I</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="unaccessible-to-the-web-port">Unaccessible to the web port<a href="#unaccessible-to-the-web-port" class="hash-link" aria-label="Unaccessible to the web port的直接链接" title="Unaccessible to the web port的直接链接">​</a></h3>
+<p>It takes some time for the server to get ready. Just wait for a few seconds.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="username-or-password-is-not-correct">Username or password is not correct<a href="#username-or-password-is-not-correct" class="hash-link" aria-label="Username or password is not correct的直接链接" title="Username or password is not correct的直接链接">​</a></h3>
+<p>Please make sure that you are using the password on the page instead of the default one.</p></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

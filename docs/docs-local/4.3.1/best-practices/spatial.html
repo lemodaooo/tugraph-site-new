@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Examples of geospatial data type usage</title><link rel="stylesheet" href="../docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>Examples of geospatial data type usage</h1></header>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1-introduction">1. Introduction<a href="#1-introduction" class="hash-link" aria-label="1. Introduction的直接链接" title="1. Introduction的直接链接">​</a></h2>
+<p>TuGraph, a graph database jointly developed by Ant Group and Tsinghua University, has built a comprehensive graph technology system that includes graph storage, graph calculation, graph learning, and a graph development platform, owning a leading-scale graph cluster in the industry.  In recent years, geospatial capabilities have demonstrated significant application value in graph databases. They not only enhance the expressive power of data but also facilitate the fusion analysis of cross-domain data, especially displaying strong practical value in critical fields such as social networks, map exploration, and urban planning. TuGraph is also gradually supporting geospatial capabilities.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2-background-knowledge">2. Background Knowledge<a href="#2-background-knowledge" class="hash-link" aria-label="2. Background Knowledge的直接链接" title="2. Background Knowledge的直接链接">​</a></h2>
+<p>EPSG(<a href="https://epsg.io/" target="_blank" rel="noopener noreferrer">EPSG.io: Coordinate Systems Worldwide</a>) is a standardized collection of geospatial reference system identifiers, used to identify different geospatial reference systems, including coordinate systems, geographic coordinate systems, projected coordinate systems, etc. We commonly use EPSG codes to represent the coordinate systems of data, and here we introduce two of the most common geospatial coordinate systems, which are also the types supported by most databases.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="21-wgs84-coordinate-system-epsg4326">2.1 WGS84 Coordinate System (EPSG:4326)<a href="#21-wgs84-coordinate-system-epsg4326" class="hash-link" aria-label="2.1 WGS84 Coordinate System (EPSG:4326)的直接链接" title="2.1 WGS84 Coordinate System (EPSG:4326)的直接链接">​</a></h3>
+<p>Global Positioning System: WGS84 is the foundation of the Global Positioning System (GPS), allowing GPS receivers around the world to determine precise positions. Almost all modern GPS devices provide location information based on the WGS84 coordinate system. Map Making and Geographic Information Systems (GIS): In the field of map making and GIS, WGS84 is widely used to define positions on Earth. This includes various types of map creation, spatial data analysis, and management, etc. <img decoding="async" alt="image.png" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/EPSG_4326-ebcf508237a6a659deda1c1c05da731b.png" width="821" height="390" class="img_ev3q"></p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="22-cartesian-coordinate-system-epsg7203">2.2 Cartesian Coordinate System (EPSG:7203)<a href="#22-cartesian-coordinate-system-epsg7203" class="hash-link" aria-label="2.2 Cartesian Coordinate System (EPSG:7203)的直接链接" title="2.2 Cartesian Coordinate System (EPSG:7203)的直接链接">​</a></h3>
+<p>The Cartesian coordinate system, also known as the rectilinear or orthogonal coordinate system, is the most basic and widely applied coordinate system. It defines a plane with two axes and a space with three axes that are perpendicular to each other, extensively applied in mathematics, physics, engineering, astronomy, and many other fields. <img decoding="async" alt="image.png" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/EPSG_7203-813d52c83637ec9bff32110935eb851d.png" width="560" height="560" class="img_ev3q"></p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="23-data-storage-formats">2.3 Data Storage Formats<a href="#23-data-storage-formats" class="hash-link" aria-label="2.3 Data Storage Formats的直接链接" title="2.3 Data Storage Formats的直接链接">​</a></h3>
+<p>OGC (Open Geospatial Consortium) has defined standard representation formats for spatial data, namely WKT and WKB formats, for exchanging and storing spatial data between different systems and platforms, which have now been widely adopted. WKT (Well-Known Text) format is a text markup language that is easy to read and write for humans, while WKB (Well-Known Binary) format uses a series of bytes to encode spatial data, which is more suitable for storage in computers.</p>
+<p><strong>WKT:</strong></p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">POINT(&lt;x&gt; &lt;y&gt;)</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">LINESTRING(&lt;x1&gt; &lt;y1&gt;, &lt;x2&gt;&lt;y2&gt;, ...)</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>The WKT format data is as shown above, first specifying the spatial data type, then specifying the coordinates in parentheses, with a pair of coordinates representing a point, separated by commas between each coordinate pair. For Polygon type data, the first coordinate pair needs to be the same as the last coordinate pair to form a closed surface.</p>
+<p><strong>WKB:</strong></p>
+<p><img decoding="async" alt="image.png" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/WKB-fe5482c2e6681a0467a03cbf55761578.png" width="858" height="264" class="img_ev3q"></p>
+<p>The encoding for the EWKB format is explained as follows:</p>
+<ul>
+<li>Positions 0 - 1: Encoding method;</li>
+<li>Positions 2 - 5: Spatial data type;
+<ul>
+<li>0100: point</li>
+<li>0200: linestring</li>
+<li>0300: polygon</li>
+</ul>
+</li>
+<li>Positions 6 - 9: Data dimension;
+<ul>
+<li>0020: two-dimensional</li>
+<li>0030: three-dimensional</li>
+</ul>
+</li>
+<li>Positions 10 - 17: EPSG code of the coordinate system;</li>
+<li>Positions 18 - n: 16-bit hex representation of pairs of double-type coordinates.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="24-common-functions">2.4 Common functions<a href="#24-common-functions" class="hash-link" aria-label="2.4 Common functions的直接链接" title="2.4 Common functions的直接链接">​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Name</th><th>Description</th><th>Signature</th></tr></thead><tbody><tr><td><code>dbms.graph.createGraph</code></td><td>create a subgraph</td><td><code>dbms.graph.createGraph(graph_name::STRING, description::STRING, max_size_GB::INTEGER) :: (::VOID)</code></td></tr><tr><td><code>db.createVertexLabel</code></td><td>create a vertex label</td><td><code>db.createVertexLabel(label_name::STRING,field_specs::LIST) :: (::VOID)</code></td></tr><tr><td><code>db.getLabelSchema</code></td><td>get the schema of label</td><td><code>db.getLabelSchema(label_type::STRING,label_name::STRING) :: (name::STRING,type::STRING,optional::BOOLEAN)</code></td></tr><tr><td><code>db.deleteLabel</code></td><td>delete vertex label</td><td><code>db.deleteLabel(label_type::STRING,label_name::STRING) :: (::VOID)</code></td></tr></tbody></table>
+<p>更完整详细的函数使用以及插入数据的语句，可以参考 <a href="/#/docs/query/cypher" target="_top">Cypher API</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="3-data-types">3. Data Types<a href="#3-data-types" class="hash-link" aria-label="3. Data Types的直接链接" title="3. Data Types的直接链接">​</a></h2>
+<p>Currently, in TuGraph, we support three types of spatial data: Point, Linestring, and Polygon.</p>
+<ul>
+<li>Point: POINT(2.0, 2.0, 7203)</li>
+<li>Linestring: LINESTRING(0 2,1 1,2 0)</li>
+<li>Polygon: POLYGON((0 0,0 7,4 2,2 0,0 0))</li>
+</ul>
+<p>Coordinates are of double type. Examples for creating graph models and inserting data as follows:</p>
+<p><strong>Create a vertex to mark food locations</strong></p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">CALL db.createVertexLabel(&#x27;food&#x27;, &#x27;id&#x27;, &#x27;id&#x27;, int64, false, &#x27;name&#x27;, string, true,&#x27;pointTest&#x27;,point,true) </span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><img decoding="async" alt="image.png" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/createVertexLabel-6b5834819d1f4d20958b9ba6f13ebbde.png" width="932" height="322" class="img_ev3q"></p>
+<p><strong>Insert data to mark food points</strong></p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"> CREATE (n:food {id:10001, name: &#x27;aco Bell&#x27;,pointTest:point(3.0,4.0,7203)}) RETURN n</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><img decoding="async" alt="image.png" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/createFoodData-42a1476e438f5b07b017a493510a074f.png" width="1112" height="706" class="img_ev3q"></p>
+<p><strong>Create a vertex with polyline attributes</strong></p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">CALL db.createVertexLabel(&#x27;lineTest&#x27;, &#x27;id&#x27;, &#x27;id&#x27;, int64, false, &#x27;name&#x27;, string, true,&#x27;linestringTest&#x27;,linestring,true)</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><img decoding="async" alt="image.png" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/createVertexLabel_lineTest-b37d40db2f4c254af64535f30a2842c5.png" width="953" height="432" class="img_ev3q"></p>
+<p><strong>Insert data for vertex with linestring attributes</strong></p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">CREATE (n:lineTest {id:102, name: &#x27;Tom&#x27;,linestringTest:linestringwkt(&#x27;LINESTRING(0 2,1 1,2 0)&#x27;, 7203)}) RETURN n</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><img decoding="async" alt="image.png" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/createLineTestData-d6b3f97eeae6bc43b1db36b3ac1536d4.png" width="1777" height="854" class="img_ev3q"></p>
+<p><strong>Create a vertex with polygon attributes</strong></p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">CALL db.createVertexLabel(&#x27;polygonTest&#x27;, &#x27;id&#x27;, &#x27;id&#x27;, int64, false, &#x27;name&#x27;, string, true,&#x27;polygonTest&#x27;,polygon,true)</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><img decoding="async" alt="image.png" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/createVertexLabel_PolygonTest-6c36f0248cb4843d13546b71df5b0eb1.png" width="922" height="389" class="img_ev3q"></p>
+<p><strong>Inser data for vertex with polygon attributes</strong></p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">CREATE (n:polygonTest {id:103, name: &#x27;polygonTest&#x27;,polygonTest:polygonwkt(&#x27;POLYGON((0 0,0 7,4 2,2 0,0 0))&#x27;, 7203)}) RETURN n</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="4-function-introduction">4. Function Introduction<a href="#4-function-introduction" class="hash-link" aria-label="4. Function Introduction的直接链接" title="4. Function Introduction的直接链接">​</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Function Name</th><th>Description</th><th>Input Parameters</th><th>Return Type</th></tr></thead><tbody><tr><td>Distance()</td><td>Calculate the distance between two spatial data (requires the same coordinate system)</td><td>Spatial data1, Spatial data2</td><td>double</td></tr><tr><td>Disjoint()</td><td>Determine whether two spatial data intersect (under development)</td><td>Spatial data1, Spatial data2</td><td>bool</td></tr><tr><td>WithinBBox()</td><td>Determine whether a spatial data is within a given rectangular area (under development)</td><td>Spatial data, Point1</td><td>bool</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="5-food-exploration">5. Food Exploration<a href="#5-food-exploration" class="hash-link" aria-label="5. Food Exploration的直接链接" title="5. Food Exploration的直接链接">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="51-personalized-recommendations-based-on-geographic-location">5.1 Personalized Recommendations Based on Geographic Location<a href="#51-personalized-recommendations-based-on-geographic-location" class="hash-link" aria-label="5.1 Personalized Recommendations Based on Geographic Location的直接链接" title="5.1 Personalized Recommendations Based on Geographic Location的直接链接">​</a></h3>
+<p>In this section, we will explore how to use the TuGraph graph database&#x27;s geospatial capabilities to create a vivid and interesting food exploration application that connects &quot;people&quot; and &quot;food&quot; through geographical locations to achieve personalized food recommendations. Imagine, no matter where you are, with just a gentle tap, the tempting food around you is at a glance – this is precisely the charm of the scene we&#x27;re about to build.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="52-data-model-design">5.2 Data Model Design<a href="#52-data-model-design" class="hash-link" aria-label="5.2 Data Model Design的直接链接" title="5.2 Data Model Design的直接链接">​</a></h3>
+<p>We first define two core types of vertex:：</p>
+<ul>
+<li>Food vertex: Each restaurant or snack shop can serve as a Food node, with attributes that include but are not limited to the name, address, rating, food category, etc. Notably, we will attach geographic coordinate information to every Food node to record its precise location accurately.</li>
+</ul>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"> CALL db.createVertexLabel(&#x27;food&#x27;, &#x27;id&#x27;, &#x27;id&#x27;, int64, false, &#x27;name&#x27;, string, true,&#x27;pointTest&#x27;,point,true,&#x27;mark&#x27;,double,true)</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Prepare data:</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">CREATE (n:food {id:10001, name: &#x27;Starbucks&#x27;,pointTest:point(1.0,1.0,7203),mark:4.8}) RETURN n</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">CREATE (n:food {id:10002, name: &#x27;KFC&#x27;,pointTest:point(2.0,1.0,7203),mark:4.5}) RETURN n</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">CREATE (n:food {id:10003, name: &#x27;Pizza Hut&#x27;,pointTest:point(2.0,5.0,7203),mark:4.5}) RETURN n</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">CREATE (n:food {id:10004, name: &#x27;Taco Bell&#x27;,pointTest:point(3.0,4.0,7203),mark:4.7}) RETURN n</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">CREATE (n:food {id:10005, name: &#x27;Pizza Fusion&#x27;,pointTest:point(5.0,3.0,7203),mark:4.9}) RETURN n</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">CREATE (n:food {id:10006, name: &#x27;HaiDiLao Hot Pot&#x27;,pointTest:point(2.0,2.0,7203),mark:4.8}) RETURN n</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">CREATE (n:food {id:10007, name: &#x27;Lao Sze Chuan&#x27;,pointTest:point(4.0,3.0,7203),mark:4.7}) RETURN n</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<ul>
+<li>Person vertex: Represents the user of the application, with attributes including username, current location, etc. The user&#x27;s current location is also represented by geographic coordinates, facilitating subsequent geospatial queries.</li>
+</ul>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"> CALL db.createVertexLabel(&#x27;person&#x27;, &#x27;id&#x27;, &#x27;id&#x27;, int64, false, &#x27;name&#x27;, string, true,&#x27;pointTest&#x27;,point,true)</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Prepare data:</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"> CREATE (n:person {id:1, name: &#x27;Tom&#x27;,pointTest:point(3.0,3.0,7203)}) RETURN n</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="53-building-the-food-exploration-query">5.3 Building the Food Exploration Query<a href="#53-building-the-food-exploration-query" class="hash-link" aria-label="5.3 Building the Food Exploration Query的直接链接" title="5.3 Building the Food Exploration Query的直接链接">​</a></h3>
+<p>The ability to find food within a distance of 2.5 based on the user&#x27;s current location, and sort by distance in ascending order allows users to have a better experience by seeing the distance and rating.</p>
+<p><strong>Query Statement</strong></p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">match (n:person{id:1}),(m:food) with n.pointTest as p1,m.pointTest as p2,m.name as food,m.mark as mark</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">CALL spatial.distance(p1,p2) YIELD distance </span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">WHERE distance&lt;2.5</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">RETURN food,distance,mark ORDER by distance</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><img decoding="async" alt="image.png" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/querryFood-bd53767c9a6b584a1ba73dae4f429efb.png" width="1786" height="821" class="img_ev3q"></p>
+<p>This query first matches a specific Person node (taking the user &quot;Tom&quot; as an example) and then finds all Food nodes. Using the custom distance function, the query calculates the straight-line distance between the current location of the Person node and each Food node, filtering out food within a distance of 2.5. Finally, the results are sorted by distance in ascending order, and the rating is provided as a reference to offer users the best possible recommendations.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="6-outlook">6. Outlook<a href="#6-outlook" class="hash-link" aria-label="6. Outlook的直接链接" title="6. Outlook的直接链接">​</a></h2>
+<p>The aforementioned sections not only showcase TuGraph&#x27;s capabilities in handling geospatial data but also depict an attractive food exploration scenario, proving the great potential of graph databases in providing personalized services that combine geographic location information. Whether it&#x27;s finding a relaxing spot for the weekend or exploring unique cuisines during travel, such applications are set to greatly enrich people&#x27;s life experiences.
+TuGraph will continue to implement Disjoint() and WithinBBox() functions, enriching more use cases. Of course, everyone is welcome to participate and collaborate in developing geospatial functionalities.</p></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

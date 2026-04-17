@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>如何贡献</title><link rel="stylesheet" href="docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>如何贡献</h1></header>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1-前言">1. 前言<a href="#1-前言" class="hash-link" aria-label="1. 前言的直接链接" title="1. 前言的直接链接">​</a></h2>
+<p>感谢您为TuGraph做出贡献，我们由衷地希望有更多社区的同学加入进来，一起建设一个更好的图数据库项目。</p>
+<p>对于优秀社区贡献者，我们将颁发TuGraph优秀社区贡献者证书。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2-贡献什么">2. 贡献什么<a href="#2-贡献什么" class="hash-link" aria-label="2. 贡献什么的直接链接" title="2. 贡献什么的直接链接">​</a></h2>
+<p>我们随时都欢迎任何贡献，无论是简单的错别字修正，BUG 修复还是增加新功能。请踊跃提出问题或发起 PR。我们同样重视文档以及与其它开源项目的整合，欢迎在这方面做出贡献。
+对于任何修改，尤其是较为复杂的修改，建议新建一个issue ，按照BUG或者PR的模板填写。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="3-准备工作">3. 准备工作<a href="#3-准备工作" class="hash-link" aria-label="3. 准备工作的直接链接" title="3. 准备工作的直接链接">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="31-了解tugraph">3.1. 了解TuGraph<a href="#31-了解tugraph" class="hash-link" aria-label="3.1. 了解TuGraph的直接链接" title="3.1. 了解TuGraph的直接链接">​</a></h3>
+<p>建议您从<a href="/#/docs/guide">文档地图</a>开始，了解TuGraph的特性和接口。</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="32-准备环境">3.2. 准备环境<a href="#32-准备环境" class="hash-link" aria-label="3.2. 准备环境的直接链接" title="3.2. 准备环境的直接链接">​</a></h3>
+<p>对于文档贡献，可以直接通过<a href="https://tugraph-db.readthedocs.io/zh_CN/latest" target="_blank" rel="noopener noreferrer">文档</a>，点击右上角的&quot;在GitHub上编译&quot;直接修改并提PR。</p>
+<p>对于代码贡献，通常需要在搭建编译执行的环境，可以采用<a href="/#/docs/installation&amp;running/docker-deployment">Docker部署</a>或<a href="/#/docs/installation&amp;running/local-package-deployment">本地部署</a>。</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="33-许可协议">3.3. 许可协议<a href="#33-许可协议" class="hash-link" aria-label="3.3. 许可协议的直接链接" title="3.3. 许可协议的直接链接">​</a></h3>
+<p>在贡献代码之前，请您稍微花一些时间了解为TuGraph贡献代码的流程，并阅读 <a href="/#/docs/contributor-manual/individual-cla">个人贡献者许可协议</a> 或 <a href="/#/docs/contributor-manual/corporate-cla">公司贡献者许可协议</a>，参与贡献则视为同意上述协议。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="4-贡献代码流程">4. 贡献代码流程<a href="#4-贡献代码流程" class="hash-link" aria-label="4. 贡献代码流程的直接链接" title="4. 贡献代码流程的直接链接">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="41-提交issue">4.1. 提交issue<a href="#41-提交issue" class="hash-link" aria-label="4.1. 提交issue的直接链接" title="4.1. 提交issue的直接链接">​</a></h3>
+<p>不论您是修复 TuGraph 的 bug 还是新增 TuGraph 的功能，在您提交代码之前，请在 TuGraph 的 GitHub 上提交一个 issue，描述您要修复的问题或者要增加的功能。这么做有几个好处:</p>
+<ul>
+<li>不会与其它开发者或是他们对这个项目的计划发生冲突，产生重复工作。</li>
+<li>TuGraph 的维护人员会对您提的 bug 或者新增功能进行相关讨论，确定该修改是不是必要，有没有提升的空间或更好的办法。</li>
+<li>在达成一致后再开发，并提交代码，减少双方沟通成本，也减少 pull request 被拒绝的情况。</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="42-获取源码">4.2. 获取源码<a href="#42-获取源码" class="hash-link" aria-label="4.2. 获取源码的直接链接" title="4.2. 获取源码的直接链接">​</a></h3>
+<p>要修改或新增功能，在提交 issue 后，fork一份 TuGraph  Master代码到您的代码仓库。</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="43-拉分支">4.3. 拉分支<a href="#43-拉分支" class="hash-link" aria-label="4.3. 拉分支的直接链接" title="4.3. 拉分支的直接链接">​</a></h3>
+<p>TuGraph 所有修改都在分支上进行，修改完成后提交 pull request，在 Code Review 后由项目维护人员 Merge 到 Master。 因此，在获取源码步骤介绍后，您需要:</p>
+<ol>
+<li>下载代码到本地，这一步您可以选择git/https方式，近年github的权限要求更加严格，比如git方式需要更复杂的ssh key(<a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent" target="_blank" rel="noopener noreferrer">https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent</a>)，https方式不能直接使用用户名密码验证，请按照指引授权。 git clone <a href="https://github.com/%E6%82%A8%E7%9A%84%E8%B4%A6%E5%8F%B7%E5%90%8D/tugraph-db" target="_blank" rel="noopener noreferrer">https://github.com/您的账号名/tugraph-db</a></li>
+<li>拉分支准备修改代码:
+git branch add_xxx_feature</li>
+<li>执行完上述命令后，您的代码仓库就切换到相应分支了。执行如下命令可以看到您当前分支: git branch -a</li>
+<li>如果您想切换回 Master，执行下面命令: git checkout -b master</li>
+<li>如果您想切换回分支，执行下面命令: git checkout -b &quot;branchName&quot;</li>
+</ol>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="44-编译运行">4.4. 编译运行<a href="#44-编译运行" class="hash-link" aria-label="4.4. 编译运行的直接链接" title="4.4. 编译运行的直接链接">​</a></h3>
+<p>代码的编译运行流程可以参考<a href="https://github.com/TuGraph-family/tugraph-db/blob/master/ci/github_ci.sh" target="_blank" rel="noopener noreferrer">ci脚本</a></p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="45-配置-github-信息">4.5. 配置 Github 信息<a href="#45-配置-github-信息" class="hash-link" aria-label="4.5. 配置 Github 信息的直接链接" title="4.5. 配置 Github 信息的直接链接">​</a></h3>
+<p>在您的机器执行 git config  --list ，查看 git 的全局用户名和邮箱。检查显示的 user.name 和 user.email 是不是与自己 github 的用户名和邮箱相匹配。</p>
+<p>如果公司内部有自己的 gitlab 或者使用了其他商业化的 gitlab，则可能会出现不匹配的情况。这时候，您需要为 TuGraph DB 项目单独设置用户名和邮箱。设置用户名和邮箱的方式请参考 github 官方文档。</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="46-修改代码提交到本地">4.6. 修改代码提交到本地<a href="#46-修改代码提交到本地" class="hash-link" aria-label="4.6. 修改代码提交到本地的直接链接" title="4.6. 修改代码提交到本地的直接链接">​</a></h3>
+<p>拉完分支后，就可以修改代码了。</p>
+<p>**修改代码注意事项 **</p>
+<p>代码⻛格保持一致：TuGraph 通过 cpplint 来保持代码格式一致，IDE可以通过.clang来配置风格。在提交代码前，务必本地检查代码风格，否则ACI将报错。</p>
+<p>补充单元测试代码：新有修改应该通过已有的单元测试,应该提供新的单元测试来证明以前的代码存在 bug，而新的代码已经解决了这些 bug ,您可以用如下命令运行所有测试: ./unit_test
+也可以通过IDE来辅助运行。</p>
+<p>**其它注意事项 **</p>
+<p>请保持您编辑的代码的原有⻛格，尤其是空格、换行等。 对于无用的注释，请直接删除。 对逻辑和功能不容易被理解的地方添加注释。 及时更新文档。 修改完代码后，请按照如下格式执行命令提交所有的修改到本地:
+git commit -am &#x27;(feat) 添加xx功能&#x27; git commit -am &#x27;(fix) 修复xx问题&#x27;`</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="47-提交代码到远程仓库">4.7. 提交代码到远程仓库<a href="#47-提交代码到远程仓库" class="hash-link" aria-label="4.7. 提交代码到远程仓库的直接链接" title="4.7. 提交代码到远程仓库的直接链接">​</a></h3>
+<p>在代码提交到本地后，接下来就可以与远程仓库同步代码了，执行如下命令提交本地修改到 github 上: git push origin &quot;branchname&quot;</p>
+<p>如果前面您是通过 fork 来做的，那么这里的 origin 是 push 到您的代码仓库，而不是 TuGraph 的代码仓库。</p>
+<p>提交合并代码到 Master 的请求 在的代码提交到 GitHub 后，您就可以发送请求来把您改好的代码合入 TuGraph Master 代码了。此时您需要进入您在 GitHub 上的对应仓库，按右上⻆的 pull request 按钮。选择目标分支，一般就是 master，系统会通知 TuGraph 的人员， TuGraph 人员会 Review 您的代码，符合要求后就会合入主干，成为 TuGraph 的一部分。</p>
+<p>请注意会自动检查CI，以及所有Commits中的贡献者是否签署了cla，通过后会有绿色的标识。</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="48-代码-review">4.8. 代码 Review<a href="#48-代码-review" class="hash-link" aria-label="4.8. 代码 Review的直接链接" title="4.8. 代码 Review的直接链接">​</a></h3>
+<p>在您提交代码后，您的代码会被指派给维护人员 Review，请耐心等待。如果两个工作日后，仍然没有人对您的提交给予任何回复，可以在 PR 下面留言，并 @ 对应的人员。</p>
+<p>对于代码 Review 的意⻅会直接备注到到对应 PR 或者 Issue。如果觉得建议是合理的，也请您把这些建议 更新到您的代码中。</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="49-合并代码到master">4.9. 合并代码到Master<a href="#49-合并代码到master" class="hash-link" aria-label="4.9. 合并代码到Master的直接链接" title="4.9. 合并代码到Master的直接链接">​</a></h3>
+<p>在代码 Review 通过后，就由 TuGraph 维护人员操作合入 Master，在此过程中维护人员可能会指定新的Reviewer，提出新的意见需要修改。一般这一步不用参与，代码合并之后，您会收到合并成功的提示。</p></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>集群管理</title><link rel="stylesheet" href="docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>集群管理</h1></header>
+<blockquote>
+<p>此文档主要介绍 TuGraph HA 集群的管理工具，主要包括删除节点、leader转移和生成snapshot功能</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1-简介">1. 简介<a href="#1-简介" class="hash-link" aria-label="1. 简介的直接链接" title="1. 简介的直接链接">​</a></h2>
+<p>HA集群启动之后，可以使用<code>lgraph_peer</code>工具进行集群管理，可以执行删除节点，转移leader和生成snapshot等功能。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2-删除节点">2. 删除节点<a href="#2-删除节点" class="hash-link" aria-label="2. 删除节点的直接链接" title="2. 删除节点的直接链接">​</a></h2>
+<p>对于TuGraph HA集群中长期离线或者产生网络分区的节点，可以使用<code>lgraph_peer</code>的<code>remove_peer</code>命令删除节点。命令示例如下所示：</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">$ lgraph_peer --command remove_peer --peer {peer_id} --conf {group_conf}</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>其中：</p>
+<ul>
+<li><code>--command remove_peer</code> 指定要执行的操作为remove_peer，即删除节点。</li>
+<li><code>--peer {peer_id}</code> 指定要删除节点的rpc网络地址，如 <code>127.0.0.1:9092</code>。</li>
+<li><code>--conf {group_conf}</code> 指定HA集群的成员配置（可连通主节点即可），如 <code>127.0.0.1:9092,127.0.0.1:9093,127.0.0.1:9094</code> 。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="3-leader-转移">3. leader 转移<a href="#3-leader-转移" class="hash-link" aria-label="3. leader 转移的直接链接" title="3. leader 转移的直接链接">​</a></h2>
+<p>当需要对主节点执行停机或重启操作时，为减少集群的不可服务时间，可以使用<code>lgraph_peer</code>的<code>transfer_leader</code>命令转移主节点。命令示例如下所示：</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">$ lgraph_peer --command transfer_leader --peer {peer_id} --conf {group_conf}</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>其中：</p>
+<ul>
+<li><code>--command transfer_leader</code> 指定要执行的操作为transfer_leader，即转移主节点。</li>
+<li><code>--peer {peer_id}</code> 指定要成为主节点的rpc网络地址，如 <code>127.0.0.1:9092</code>。</li>
+<li><code>--conf {group_conf}</code> 指定HA集群的成员配置（可连通主节点即可），如 <code>127.0.0.1:9092,127.0.0.1:9093,127.0.0.1:9094</code> 。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="4-生成snapshot">4. 生成snapshot<a href="#4-生成snapshot" class="hash-link" aria-label="4. 生成snapshot的直接链接" title="4. 生成snapshot的直接链接">​</a></h2>
+<p>出于节点启动时设置ha_snapshot_interval_s为-1以默认不打snapshot或其他原因，
+当需要让某个节点手动生成snapshot时，可以使用<code>lgraph_peer</code>的<code>snapshot</code>命令。命令示例如下所示：</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">$ lgraph_peer --command snapshot --peer {peer_id}</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>其中：</p>
+<ul>
+<li><code>--command snapshot</code> 指定要执行的操作为snapshot，即生成快照。</li>
+<li><code>--peer {peer_id}</code> 指定要生成快照的节点的rpc网络地址，如 <code>127.0.0.1:9092</code>。</li>
+</ul></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

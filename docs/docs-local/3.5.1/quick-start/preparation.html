@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Quick Start</title><link rel="stylesheet" href="../docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>Quick Start</h1></header>
+<blockquote>
+<p>This document is intended for new users to get started quickly and contains an introduction, features, installation, and use of TuGraph.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1introduction">1.Introduction<a href="#1introduction" class="hash-link" aria-label="1.Introduction的直接链接" title="1.Introduction的直接链接">​</a></h2>
+<p>TuGraph is a large-scale graph computing system independently developed by Ant Group, providing graph database engine and graph analysis engine. Its main features are large data storage and computation, high throughput, and flexible API, while supporting efficient online transaction processing (OLTP) and online analytical processing (OLAP). LightGraph and GeaGraph are former names of TuGraph.</p>
+<p>The main functional features include:</p>
+<ul>
+<li>Labeled property Graph Model</li>
+<li>Support multiple Graphs</li>
+<li>Full ACID transaction processing</li>
+<li>Built-in 34 graph analysis algorithm</li>
+<li>Graph visualization tool based on Web client</li>
+<li>RESTful API and RPC are supported</li>
+<li>OpenCypher graph query language</li>
+<li>Stored procedure based on C++/Python/Java</li>
+<li>The Traversal API for efficient graph algorithm development</li>
+</ul>
+<p>Performance and scalability features include:</p>
+<ul>
+<li>TB large capacity</li>
+<li>High throughput of ten million vertices per second</li>
+<li>High Availability Support (Enterprise Edition)</li>
+<li>High-performance Batch Import</li>
+<li>Online/offline backup</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="11supported-platforms">1.1.Supported Platforms<a href="#11supported-platforms" class="hash-link" aria-label="1.1.Supported Platforms的直接链接" title="1.1.Supported Platforms的直接链接">​</a></h3>
+<p>TuGraph supports both X86_64 and ARM64 architectures in physical, virtual, and containerized environments.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="12hardware-requirements">1.2.Hardware requirements<a href="#12hardware-requirements" class="hash-link" aria-label="1.2.Hardware requirements的直接链接" title="1.2.Hardware requirements的直接链接">​</a></h3>
+<p><em>You are advised to use NVMe SSDS with large memory configurations for optimal performance。</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Hardware</th><th>Minimum Configuration</th><th>Recommended configuration</th></tr></thead><tbody><tr><td>CPU</td><td>X86_64</td><td>Xeon E5 2670 v4</td></tr><tr><td>Memory</td><td>4GB</td><td>256GB</td></tr><tr><td>Disk</td><td>100GB</td><td>1TB NVMe SSD</td></tr><tr><td>System</td><td>Linux 2.6</td><td>Ubuntu 18.04, CentOS 7.3</td></tr></tbody></table>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2installation">2.Installation<a href="#2installation" class="hash-link" aria-label="2.Installation的直接链接" title="2.Installation的直接链接">​</a></h2>
+<p>TuGraph can be installed quickly via Docker Image or locally via RPM /deb packages.In addition, TuGraph offers community edition services on Alibaba Cloud Computing Nest, which means you don&#x27;t need to purchase your own cloud host to quickly deploy TuGraph services and achieve operational monitoring, thus building your own graph application.</p>
+<blockquote>
+<p>Installation package/image download: refer to the TuGraph-Latest-Version section in <a href="/#/docs/guide" target="_top">Download address</a>.</p>
+</blockquote>
+<blockquote>
+<p>Computing Nest Deployment: You can search for it on Alibaba Cloud Computing Nest, or you can quickly access it through [deployment link] (../5.developer-manual/1.installation/5.cloud-deployment.md).</p>
+</blockquote>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="21fast-experience-through-docker">2.1.Fast experience through Docker<a href="#21fast-experience-through-docker" class="hash-link" aria-label="2.1.Fast experience through Docker的直接链接" title="2.1.Fast experience through Docker的直接链接">​</a></h3>
+<ol>
+<li>
+<p>The Docker environment installed locally</p>
+<p>The docker official documentation：<a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener noreferrer">https://docs.docker.com/get-started/</a></p>
+</li>
+<li>
+<p>Pull the docker images</p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">docker pull tugraph/tugraph-runtime-centos7</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+</li>
+<li>
+<p>Start docker</p>
+</li>
+</ol>
+<p>The TuGraph service can be started in two ways. The first method integrates the image pull with the service startup, allowing users to execute the container-running operation to simultaneously start the TuGraph service. The second method involves manually entering the container after creating the TuGraph container to trigger the service startup. While this method may involve more initial steps, it offers greater flexibility for password resets in cases such as forgetting the password.</p>
+<p><strong>Method One</strong></p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"> docker run -d -p 7070:7070  -p 7687:7687 -p 9090:9090 -v /root/tugraph/data:/var/lib/lgraph/data  -v /root/tugraph/log:/var/log/lgraph_log \</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"> --name tugraph_demo ${REPOSITORY}:${VERSION}</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># ${REPOSITORY} is the image address,${VERSION} is the version number.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 7070  is default http port，for tugraph-db-browser accessing..</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 7687 is bolt port, for neo4j client accessing.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 9090 is default RPC port，for RPC client accessing.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># The default data directory is /var/lib/lgraph/data and the default log directory is /var/log/lgraph_log,</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># which is configured in the tugraph configuration file at /usr/local/etc/lgraph.json inside the docker.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># This command mounts the data directory and log directory to /root/tugraph/ on the host for persistence,</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># which you can modify according to your actual situation.</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><strong>Method Two</strong></p>
+<div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"> docker run -dt -p 7070:7070  -p 7687:7687 -p 9090:9090 -v /root/tugraph/data:/var/lib/lgraph/data  -v /root/tugraph/log:/var/log/lgraph_log \</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"> --name tugraph_demo ${REPOSITORY}:${VERSION} /bin/bash</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"> </span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"> docker exec -it tugraph_demo bash</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"> lgraph_server -c /usr/local/etc/lgraph.json -d start</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># ${REPOSITORY} is the image address,${VERSION} is the version number.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 7070  is default http port，for tugraph-db-browser accessing..</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 7687 is bolt port, for neo4j client accessing.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 9090 is default RPC port，for RPC client accessing.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># The default data directory is /var/lib/lgraph/data and the default log directory is /var/log/lgraph_log,</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># which is configured in the tugraph configuration file at /usr/local/etc/lgraph.json inside the docker.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># This command mounts the data directory and log directory to /root/tugraph/ on the host for persistence,</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># which you can modify according to your actual situation.</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Please note that due to storage incompatibility between major versions, continuing to use the persistent directory from the old version&#x27;s host during a cross-major version upgrade can cause the TuGraph service to fail to start. To avoid this issue, please change the path of the persistent directory during the upgrade. If you wish to use the previous data in the new version, please refer to the &quot;Upgrade migration&quot; section in the <a href="/#/docs/best-practices/data_migration" target="_top">Data Migration</a>. This issue does not affect initial installation and deployment.</p>
+<ol start="4">
+<li>Open by browser</li>
+</ol>
+<p>Accessing tugraph-db-browser: <code>http://x.x.x.x:7070</code>. The database address format is <code>bolt://ip:bolt_port</code>,Default account is <code>admin</code> and default password is <code>73@TuGraph</code>.
+The page will be redirected to the password modification page for the first login. Please modify the password according to the page prompt.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="22description-of-new-and-old-front-ends">2.2.Description of New and Old Front-ends.<a href="#22description-of-new-and-old-front-ends" class="hash-link" aria-label="2.2.Description of New and Old Front-ends.的直接链接" title="2.2.Description of New and Old Front-ends.的直接链接">​</a></h3>
+<p>To access the container and choose between the old and new versions of the frontend, modify the configuration file located at &quot;/usr/local/etc/lgraph.json&quot;. For the old version, change the value of the &quot;web&quot; parameter to &quot;/usr/local/share/lgraph/resource&quot;; for the new version, set it to &quot;/usr/local/share/lgraph/browser-resource&quot;. Once you&#x27;ve finished editing the configuration file, run the command  <code>docker restart tugraph</code> to apply the changes. Bear in mind that the new version is the default selection.</p></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

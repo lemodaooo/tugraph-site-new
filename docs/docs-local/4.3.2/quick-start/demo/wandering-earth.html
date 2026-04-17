@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEMO:Wandering Earth</title><link rel="stylesheet" href="../../docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>DEMO:Wandering Earth</h1></header>
+<blockquote>
+<p>This document mainly introduces the usage of the Wandering Earth demo.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1demo-scene-design">1.Demo Scene Design<a href="#1demo-scene-design" class="hash-link" aria-label="1.Demo Scene Design的直接链接" title="1.Demo Scene Design的直接链接">​</a></h2>
+<p>The demo is based on the story background of The Wandering Earth 1 and The Wandering Earth 2.</p>
+<ul>
+<li>Based on the plot, a graph structure is designed, including three types of points: organization, character, celestial body, and facility, and two types of edges: event and relationship.</li>
+<li>Prepared data corresponding to the schema based on the plot.</li>
+<li>Prepared some queries to ask questions about the plot.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2instructions-for-use">2.Instructions for Use<a href="#2instructions-for-use" class="hash-link" aria-label="2.Instructions for Use的直接链接" title="2.Instructions for Use的直接链接">​</a></h2>
+<p>Prerequisite: TuGraph is installed.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="3data-import">3.Data Import<a href="#3data-import" class="hash-link" aria-label="3.Data Import的直接链接" title="3.Data Import的直接链接">​</a></h2>
+<ul>
+<li>Data storage directory: <a href="https://github.com/TuGraph-family/tugraph-db-demo" target="_blank" rel="noopener noreferrer">https://github.com/TuGraph-family/tugraph-db-demo</a>.</li>
+<li>Modify the DATA_PATH in import.json according to the corresponding data storage directory. For more details, please refer to <a href="/#/docs/utility-tools/data-import" target="_top">Data Importing</a>.</li>
+<li>After starting the TuGraph service, access ${HOST_IP}:7070 to open the web page and confirm whether the data is imported successfully.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="4cypher-query">4.Cypher Query<a href="#4cypher-query" class="hash-link" aria-label="4.Cypher Query的直接链接" title="4.Cypher Query的直接链接">​</a></h2>
+<p>Refer to the Cypher document and enter Cypher in the TuGraph web page frontend for queries.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="5usage-display">5.Usage Display<a href="#5usage-display" class="hash-link" aria-label="5.Usage Display的直接链接" title="5.Usage Display的直接链接">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="51data-import-display">5.1.Data Import Display<a href="#51data-import-display" class="hash-link" aria-label="5.1.Data Import Display的直接链接" title="5.1.Data Import Display的直接链接">​</a></h3>
+<p><img decoding="async" alt="数据导入展示" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/wandering-earth-1-0d55cfd964d4531decde10ca519f0435.png" width="1527" height="1120" class="img_ev3q"></p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="52query-display">5.2.Query Display<a href="#52query-display" class="hash-link" aria-label="5.2.Query Display的直接链接" title="5.2.Query Display的直接链接">​</a></h3>
+<p>Query all event processes related to the crisis on Jupiter.</p>
+<p><img decoding="async" alt="数据导入展示" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/wandering-earth-2-d6bbcf44b71e4f7e8927ac46e99f8636.png" width="1527" height="1120" class="img_ev3q"></p>
+<p>Query all event processes related to all crises.</p>
+<p><img decoding="async" alt="数据导入展示" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/wandering-earth-3-79833e91472e6b0c46d7d663b964728a.png" width="1527" height="1120" class="img_ev3q"></p></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

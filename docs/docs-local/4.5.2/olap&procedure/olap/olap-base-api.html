@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>OlapBase API</title><link rel="stylesheet" href="../../docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>OlapBase API</h1></header>
+<blockquote>
+<p>This document will introduce how to use the OlapBase API</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1the-overview">1.The overview<a href="#1the-overview" class="hash-link" aria-label="1.The overview的直接链接" title="1.The overview的直接链接">​</a></h2>
+<p>This manual will introduce the configuration of the TuGraph graph computing system. Combined with the code, several important files and interfaces in TuGraph are introduced.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2configuration-requirements">2.Configuration requirements<a href="#2configuration-requirements" class="hash-link" aria-label="2.Configuration requirements的直接链接" title="2.Configuration requirements的直接链接">​</a></h2>
+<p>To develop and compile applications using the TuGraph graph computing system, the configuration required:</p>
+<ul>
+<li>
+<p>linux operating system, currently running successfully on Ubuntu16.04.2 and Centos7 systems.</p>
+</li>
+<li>
+<p>Compiler that supports C++ 14, requires GCC version 5.4.1 or later.</p>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="3atomic-operations">3.Atomic operations<a href="#3atomic-operations" class="hash-link" aria-label="3.Atomic operations的直接链接" title="3.Atomic operations的直接链接">​</a></h2>
+<p>TuGraph uses multi-threading technology for batch operations, in which case memory access conflicts may occur. In order to ensure the correctness of modification operations in parallel computing, TuGraph implements atomic operations. The code section can be found in the lgraph_atomic.cpp file under the lgraph folder.</p>
+<p>TuGraph also customizes 4 commonly used atomic operations. When we need to modify the data of vertices in multithreaded mode, we should use atomic operations to ensure the correctness of the modification operation in parallel environment. In addition to these four atomic operations, users can also use &quot;cas&quot; to build their own atomic operation functions.</p>
+<ul>
+<li><code>bool cas(T \* ptr, T oldv, T newv)</code> : If the value pointed to by ptr is equal to oldv, the value pointed to by ptr is assigned to newv and returns true. Otherwise, false is returned</li>
+<li><code>bool write_min(T \*a, T b)</code> : If b is smaller than the value pointed to by a, then assign the value pointed to by a to b and return true, otherwise return false.</li>
+<li><code>bool write_max(T \*a, T b)</code> : If b is larger than the value pointed to by a, then assign the value pointed to by a to b and return true, otherwise return false.</li>
+<li><code>void write_add(T \*a, T b)</code> : adds the value of b to the value pointed to by a.</li>
+<li><code>void write_sub(T \*a, T b)</code> : subtract the value of b from the value pointed to by a.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="4vertex-class-parallelbitset">4.Vertex Class ParallelBitset<a href="#4vertex-class-parallelbitset" class="hash-link" aria-label="4.Vertex Class ParallelBitset的直接链接" title="4.Vertex Class ParallelBitset的直接链接">​</a></h2>
+<p>When using TuGraph for batch operations, you need to use a vertex set to represent the vertices you want to process. ParallelBitset implements a vertex collection class that represents vertices in bits and thus saves a significant amount of memory. The corresponding code can be found in the olap_base.h file in the lgraph folder.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="41parallelbitset-class">4.1ParallelBitset Class<a href="#41parallelbitset-class" class="hash-link" aria-label="4.1ParallelBitset Class的直接链接" title="4.1ParallelBitset Class的直接链接">​</a></h3>
+<ul>
+<li><code>size_t Size()</code>：Indicates the number of vertices in the Bitmap.</li>
+<li><code>ParallelBitset(size_t size)</code>：Initialize size and data, the length of data is (size &gt;&gt; 6)+1.</li>
+<li><code>void Clear()</code>：clears the collection.</li>
+<li><code>void Fill()</code>：add all vertices to the set.</li>
+<li><code>bool Has(size_t i)</code>：check if vertex i is in the set.</li>
+<li><code>bool Add(size_t i)</code>：add vertex i to the set.</li>
+<li><code>void Swap(ParallelBitset &amp;other)</code>：exchange elements with another set of ParallelBitset.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="5vertex-array-class-parallelvector">5.Vertex Array Class ParallelVector<a href="#5vertex-array-class-parallelvector" class="hash-link" aria-label="5.Vertex Array Class ParallelVector的直接链接" title="5.Vertex Array Class ParallelVector的直接链接">​</a></h2>
+<p>When using TuGraph for batch operations, you need to use an array of vertices to represent the result of processing vertices. ParallelVector implements the vertex array class. The corresponding code can be found in the olap_base.h file in the lgraph folder.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="51parallelvector-class">5.1.ParallelVector Class<a href="#51parallelvector-class" class="hash-link" aria-label="5.1.ParallelVector Class的直接链接" title="5.1.ParallelVector Class的直接链接">​</a></h3>
+<ul>
+<li><code>ParallelVector(size_t capacity)</code> Builds ParallelVector. capacity is the initial size of the vertex array</li>
+<li><code>T&amp; operator[](size_t i)</code> : data with subscript i</li>
+<li><code>T \*begin()</code> : ParallelVector the starting pointer</li>
+<li><code>T \*end()</code> : ParallelVector the end pointer to Parallelvector. begin and end are similar to the begin and end Pointers of a vector. You can use these Pointers to access an array sequentially</li>
+<li><code>T&amp;Back ()</code> : ParallelVector the last data</li>
+<li><code>T \*Data()</code> : represents the data in the array itself</li>
+<li>`void Destroy()&#x27; : empty the ParallelVector array and delete the array</li>
+<li><code>size_t Size()</code> : indicates the number of data in ParallelVector</li>
+<li><code>size_t Capacity()</code> : indicates the capacity of ParallelVector</li>
+<li><code>void Resize(size_t size)</code> : Change ParallelVector to size, which must be greater than or equal to the size before the change</li>
+<li><code>void Clear()</code> : empty the data in ParallelVector</li>
+<li><code>void ReAlloc(size_t capacity)</code> : ParallelVector is allocated with new capacity. If data exists in the array, it is migrated to the new memory</li>
+<li><code>void Fill(T elem)</code> : Assign elem to all data on ParallelVector</li>
+<li><code>void Append(const T&amp;elem, bool atomic = true)</code> : Add a piece of data at the end of ParallelVector</li>
+<li><code>void Swap(ParallelVector&lt;t&gt; &amp;other)</code> : to exchange data with other parallelvectors</li>
+<li><code>ParallelVector&lt;t&gt; Copy()</code> : copies the current ParallelVector data into the Copy array</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="6customize-data-structures">6.Customize data structures<a href="#6customize-data-structures" class="hash-link" aria-label="6.Customize data structures的直接链接" title="6.Customize data structures的直接链接">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="61basic-data-types">6.1.Basic data types<a href="#61basic-data-types" class="hash-link" aria-label="6.1.Basic data types的直接链接" title="6.1.Basic data types的直接链接">​</a></h3>
+<p>We customize the data structure representation of points and edges to save memory space while covering all vertices:</p>
+<ul>
+<li>&#x27;Empty&#x27; : indicates a special data type with empty content.</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="62combining-data-structures">6.2.Combining data structures<a href="#62combining-data-structures" class="hash-link" aria-label="6.2.Combining data structures的直接链接" title="6.2.Combining data structures的直接链接">​</a></h3>
+<p>In order to facilitate calculation, we define several data structures of point and edge data according to different calculation scenarios, which are as follows:</p>
+<ul>
+<li><code>EdgeUnit&lt;edgedata&gt;</code> : represents an edge of weight type EdgeData, used to parse the input file, and contains three member variables:</li>
+<li><code>size_t src</code> : the starting vertex of an edge</li>
+<li><code>size_t dst</code> : the end of an edge</li>
+<li><code>EdgeData edge_data</code> : edge weight</li>
+<li><code>AdjUnit&lt;edgedata&gt;</code> : represents an edge of weight type EdgeData, used during batch computation, and contains two member variables:</li>
+<li><code>size_t neighbour</code> : indicates the neighbor vertex of an edge</li>
+<li><code>EdgeData edge_data</code> : edge weight</li>
+<li><code>AdjList&lt;edgedata&gt;</code> : Adjacency list of vertices with weights of type EdgeData, often used to represent the set of incoming and outgoing edges of vertices and containing two member variables:</li>
+<li><code>AdjUnit&lt;t&gt; \* begin</code> : indicates the start pointer of the list</li>
+<li><code>AdjUnit&lt;t&gt; \* end</code> : The end pointer of the list. begin and end are similar to the begin and end Pointers of a vector. You can use these Pointers to loop through the adjacency list.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="7graph-class-olapbase">7.Graph class OlapBase<a href="#7graph-class-olapbase" class="hash-link" aria-label="7.Graph class OlapBase的直接链接" title="7.Graph class OlapBase的直接链接">​</a></h2>
+<p>Graph class OlapBase is the main class for TuGraph to load graphs and calculate graphs. OlapBase is commonly used to represent graphs with weights of type EdgeData. See olap_base.hpp under lgraph folder for the code. This chapter covers the types and API interfaces commonly used in Graph classes. The classes used by the Procedure, Embed, and Standalone functions described above are all subclasses of this class.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="71basic-information">7.1.Basic Information<a href="#71basic-information" class="hash-link" aria-label="7.1.Basic Information的直接链接" title="7.1.Basic Information的直接链接">​</a></h3>
+<ul>
+<li>
+<p><code>size_t NumVertices()</code> : obtains the number of vertices</p>
+</li>
+<li>
+<p><code>size_t NumEdges()</code> : Gets the number of edges</p>
+</li>
+<li>
+<p><code>size_t OutDegree(size_t vid)</code> : indicates the outdegree of the vid of the vertex</p>
+</li>
+<li>
+<p><code>size_t InDegree(size_t vid)</code> : indicates the input degree of vertex vid</p>
+</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="72node-sets-and-edge-sets-and-their-related-operations">7.2.node sets and edge sets and their related operations<a href="#72node-sets-and-edge-sets-and-their-related-operations" class="hash-link" aria-label="7.2.node sets and edge sets and their related operations的直接链接" title="7.2.node sets and edge sets and their related operations的直接链接">​</a></h3>
+<ul>
+<li>
+<p><code>ParallelVector AllocVertexArray()</code> : Allocates an array of type VertexData with size as the number of vertices</p>
+</li>
+<li>
+<p><code>void fill_vertex_array(V \* array, V value)</code> : assigns values to all elements in the array</p>
+</li>
+<li>
+<p><code>ParallelBitset AllocVertexSubset()</code> : Assigns a subset of ParallelBitsets to denote whether the state of all vertices is activated</p>
+</li>
+<li>
+<p><code>AdjList OutEdges(size_t vid)&#x27;</code>: gets the set of all outgoing edges of vertex v</p>
+</li>
+<li>
+<p><code>AdjList InEdges(size_t vid)</code> : Obtains the set of all incoming edges of vertex v</p>
+</li>
+<li>
+<p><code>void Transpose()</code> : transpose of a directed graph</p>
+</li>
+<li>
+<p><code>LoadFromArray(char \* edge_array, VertexId input_vertices, EdgeId input_edges, EdgeDirectionPolicy (edge_direction_policy) </code>: Loads the graph data from the array, contains four parameters, the meaning of which are respectively:</p>
+</li>
+</ul>
+<p><code>edge_array</code> : reads the data from the array into the graph. Normally, the array contains multiple edges.</p>
+<p><code>input_vertices</code>: specifies the number of vertices read into the graph by the array.</p>
+<p><code>input_edges</code> : specifies the number of edges that the array reads into the image.</p>
+<p><code>edge_direction_policy</code> : indicates that the graph is directed or undirected. The graph can be divided into three modes: DUAL_DIRECTION, MAKE_SYMMETRIC, and INPUT_SYMMETRIC. For details, see &#x27;enum EdgeDirectionPolicy&#x27; in the config.h file in the core folder.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="73locking-mechanism">7.3.Locking mechanism<a href="#73locking-mechanism" class="hash-link" aria-label="7.3.Locking mechanism的直接链接" title="7.3.Locking mechanism的直接链接">​</a></h3>
+<p>TuGraph implements a pair of locks to control the program&#x27;s access to vertex data. Respectively is:</p>
+<ul>
+<li><code>void AcquireVertexLock(size_t vid)</code> : locks a vertex vid and prohibits other threads from accessing the vertex data corresponding to this lock</li>
+<li><code>void ReleaseVertexLock(size_t vid)</code> : unlocks the vertex vid and all threads can access the vertex data corresponding to the lock</li>
+<li><code>VertexLockGuard GuardVertexLock(size_t vid)</code> : When the vid operation is performed, the vertex vid is locked, and the lock is automatically released upon exiting the scope</li>
+</ul>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="74batch-processing-operations">7.4.Batch Processing Operations<a href="#74batch-processing-operations" class="hash-link" aria-label="7.4.Batch Processing Operations的直接链接" title="7.4.Batch Processing Operations的直接链接">​</a></h3>
+<p>TuGraph provides two batch operations to do a point-centered batch process in parallel. Respectively is:</p>
+<div class="language-c++ codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-c++ codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">/*</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    Function Name:ReducedSum ProcessVertexInRange(std::function&lt;ReducedSum(size_t)&gt; work, size_t lower, size_t upper,</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">                ReducedSum zero = 0,std::function&lt;ReducedSum(ReducedSum, ReducedSum)&gt; reduce =reduce_plus&lt;ReducedSum&gt;)</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    The work function executes the work function on nodes whose numbers are between lower and upper in the Graph. The fourth parameter indicates the accumulated base, which defaults to 0.The fifth parameter indicates that the iteration reduce function operation is performed on the return value of each node processed by work, and the default operation is the accumulation operation.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">For details, please refer to include/lgraph/olap_base.h</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    Example: Count the number of vertices in the parent array that have outgoing edges</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">*/</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">auto vertex_num = graph.ProcessVertexInRange&lt;size_t&gt;(</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    [&amp;](size_t i) {</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">        if (graph.OutDegree(parent[i]) &gt; 0) {</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">            return 1;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">        }</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    },</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    0, parent.Size()</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">);</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">printf(&quot;the number is %lu\n&quot;,vertex_num);</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>graph is the instantiated object of graph class OlapBase</p>
+<div class="language-C++ language-c++ codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-c++ codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">/*</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    Function Name:ReducedSum ProcessVertexActive(std::function&lt;ReducedSum(size_t)&gt; work, ParallelBitset &amp;active_vertices,</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">                ReducedSum zero = 0,std::function&lt;ReducedSum(ReducedSum, ReducedSum)&gt; reduce =reduce_plus&lt;ReducedSum&gt;)</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    Function: Execute the work function for the node that corresponds to 1 in active_vertices. The third parameter represents the cumulative cardinality, which is 0 by default.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    The fourth parameter indicates that the iteration reduce function operation is performed on the return value of each node processed by work, and the default operation is the accumulation operation.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    For specific implementation, please refer to the specific code in /include/lgraph/olap_base</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    Example: Output all the out-degree neighbors of nodes 1, 2, and 3 in the Graph, and count the total out-degree of these three nodes</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">*/</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">auto active_in = graph.AllocVertexSubset();</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">active_in.Add(1);</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">active_in.Add(2);</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">active_in.Add(3);</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">auto total_outdegree = graph.ProcessVertexActive&lt;size_t&gt;(</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    [&amp;](size_t vi) {</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">        size_t local_outdegree = 0;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">        for (auto &amp; edge : graph.OutEdges(vi)) {</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">            size_t dst = edge.neighbour;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">            printf(&quot;node %lu has neighbour %lu\n&quot;,vi,dst);</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">            local_outdegree += 1;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">        }</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">        return local_outdegree;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    },</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    active_in</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">);</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">printf(&quot;total outdegree of node1,2,3 is %lu\n&quot;,total_outdegree);</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

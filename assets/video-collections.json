@@ -1,0 +1,135 @@
+{
+  "collections": [
+    {
+      "key": "col-10",
+      "id": "10",
+      "title": "国际关联数据基准委员会第18届TUC会议",
+      "videoCount": 25,
+      "thumbnails": [
+        "https://i2.hdslb.com/bfs/archive/cc4efed1e09e4f585635f663e75910c07e4896a1.jpg",
+        "https://i0.hdslb.com/bfs/archive/92c9d20db01f6c219129febc0b76048d945d0a79.jpg",
+        "https://i0.hdslb.com/bfs/archive/77b00fac0680783aed5332fc90b384847cb63590.jpg"
+      ],
+      "externalUrl": "https://www.bilibili.com/video/BV1HbLuzJE8y",
+      "filterTag": "event_review"
+    },
+    {
+      "key": "col-2",
+      "id": "2",
+      "title": "行业会议分享",
+      "videoCount": 14,
+      "thumbnails": [
+        "https://i1.hdslb.com/bfs/archive/335465823ff280b16b3719a05ea855aa05a168a8.jpg",
+        "https://i0.hdslb.com/bfs/archive/68a1eeec22f144a51cdff6c1bf116d0258ebcf6e.jpg",
+        "https://i1.hdslb.com/bfs/archive/524326323da1ba15e505fc171469ccd01cec7889.jpg"
+      ],
+      "externalUrl": "https://www.bilibili.com/video/BV1rqj9zyEW2",
+      "filterTag": "event_review"
+    },
+    {
+      "key": "col-3",
+      "id": "3",
+      "title": "2022年人工智能大会WAIC",
+      "videoCount": 6,
+      "thumbnails": [
+        "https://i2.hdslb.com/bfs/archive/b9e6b8b6c77c575756617e427c5a004b87c1bffe.jpg",
+        "https://i2.hdslb.com/bfs/archive/abafb4abbe245b4c27fb8fd8273ed93e3b7883a0.jpg",
+        "https://i2.hdslb.com/bfs/archive/906a42c86337c35c872079c8510f1042b8012121.jpg"
+      ],
+      "externalUrl": "https://www.bilibili.com/video/BV1wB4y1H7rs",
+      "filterTag": "event_review"
+    },
+    {
+      "key": "col-7",
+      "id": "7",
+      "title": "2023 外滩大会“新一代数据底座——探索图智能的应用与发展”见解论坛",
+      "videoCount": 6,
+      "thumbnails": [
+        "https://i0.hdslb.com/bfs/archive/8e055f6126d3601c39f56185768f46b25320c6b7.jpg",
+        "https://i1.hdslb.com/bfs/archive/8d6977532181fb3d13ddc862bb6fd696a249b7f3.jpg",
+        "https://i0.hdslb.com/bfs/archive/829dcf2a0cefb8c6518687086060ccee6c13f7b3.jpg"
+      ],
+      "externalUrl": "https://www.bilibili.com/video/BV1ZB4y1d73y",
+      "filterTag": "event_review"
+    },
+    {
+      "key": "col-8",
+      "id": "8",
+      "title": "图智融合技术探索与未来架构演进 活动分享",
+      "videoCount": 6,
+      "thumbnails": [
+        "https://i1.hdslb.com/bfs/archive/14da071a9c543f0e6b68553c81a2a21ab84dc60d.jpg",
+        "https://i2.hdslb.com/bfs/archive/de211c7542c93d0a1384170e665227550a7c44c8.jpg",
+        "https://i2.hdslb.com/bfs/archive/7726d49e71600712dcd27cee0cf5182a1a4ebb2c.jpg"
+      ],
+      "externalUrl": "https://www.bilibili.com/video/BV1iJoNY9EWX",
+      "filterTag": "event_review"
+    },
+    {
+      "key": "col-9",
+      "id": "9",
+      "title": "大模型背景下私域知识库的构建和可信问答",
+      "videoCount": 6,
+      "thumbnails": [
+        "https://i2.hdslb.com/bfs/archive/faf45c067a054eab6e867087b502265178c7bcca.jpg",
+        "https://i2.hdslb.com/bfs/archive/1d4e462040ed7927bc9ea9460a87d04adc97589f.jpg",
+        "https://i1.hdslb.com/bfs/archive/801a9fc4c218722c027817a5f3cb100ad55213c3.jpg"
+      ],
+      "externalUrl": "https://www.bilibili.com/video/BV1yd5hzjEgi",
+      "filterTag": "other"
+    },
+    {
+      "key": "col-4",
+      "id": "4",
+      "title": "TuGraph第一期Meetup",
+      "videoCount": 4,
+      "thumbnails": [
+        "https://i1.hdslb.com/bfs/archive/7a6afe7f538e3e511835581424ddba89f3ac1b2f.jpg",
+        "https://i2.hdslb.com/bfs/archive/140ef3c188a7e9e876a66224ec55bbfa3cc3959f.jpg",
+        "https://i2.hdslb.com/bfs/archive/de9f8dd22ce413fca839975bffb77c7435a2a0be.jpg"
+      ],
+      "externalUrl": "https://www.bilibili.com/video/BV1dT411R7Dz",
+      "filterTag": "event_review"
+    },
+    {
+      "key": "col-5",
+      "id": "5",
+      "title": "图技术应用场景实战Meetup",
+      "videoCount": 4,
+      "thumbnails": [
+        "https://i2.hdslb.com/bfs/archive/e2452cdaa5c0dc5d6dd18da98adb5f7be98b82ae.jpg",
+        "https://i2.hdslb.com/bfs/archive/e2452cdaa5c0dc5d6dd18da98adb5f7be98b82ae.jpg",
+        "https://i2.hdslb.com/bfs/archive/e2452cdaa5c0dc5d6dd18da98adb5f7be98b82ae.jpg"
+      ],
+      "externalUrl": "https://www.bilibili.com/video/BV1Ro4y1p7dF",
+      "filterTag": "event_review"
+    },
+    {
+      "key": "col-6",
+      "id": "6",
+      "title": "图学习主题MeetUp",
+      "videoCount": 2,
+      "thumbnails": [
+        "https://i0.hdslb.com/bfs/archive/b8d0a5c95f1fda8c0be99e1d7ce1eca1f9f004ba.jpg",
+        "https://i1.hdslb.com/bfs/archive/d7c96ca9a6c648ffe235c69862e69869c073d9e4.jpg",
+        "https://i1.hdslb.com/bfs/archive/d7c96ca9a6c648ffe235c69862e69869c073d9e4.jpg"
+      ],
+      "externalUrl": "https://www.bilibili.com/video/BV1Pw411k7Ns",
+      "filterTag": "other"
+    }
+  ],
+  "filterTags": [
+    {
+      "key": "all",
+      "label": "All collections"
+    },
+    {
+      "key": "event_review",
+      "label": "Event Review"
+    },
+    {
+      "key": "other",
+      "label": "Others"
+    }
+  ]
+}

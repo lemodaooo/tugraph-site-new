@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>场景：流浪地球</title><link rel="stylesheet" href="docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>场景：流浪地球</h1></header>
+<blockquote>
+<p>此文档主要介绍 流浪地球 demo的使用方法。</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1demo场景设计">1.Demo场景设计<a href="#1demo场景设计" class="hash-link" aria-label="1.Demo场景设计的直接链接" title="1.Demo场景设计的直接链接">​</a></h2>
+<p>Demo背景基于流浪地球1、流浪地球2的故事背景进行设计</p>
+<ul>
+<li>基于剧情，设计了图结构，包含组织、角色、天体与设施3类点，事件、关系两类边</li>
+<li>根据剧情准备了对应Schema的数据</li>
+<li>准备了一些query，提出一些关于剧情的问题</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2使用说明">2.使用说明<a href="#2使用说明" class="hash-link" aria-label="2.使用说明的直接链接" title="2.使用说明的直接链接">​</a></h2>
+<p>前置条件：TuGraph已安装</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="3数据导入">3.数据导入<a href="#3数据导入" class="hash-link" aria-label="3.数据导入的直接链接" title="3.数据导入的直接链接">​</a></h2>
+<ul>
+<li>手动导入
+<ul>
+<li>数据存放目录：<a href="https://github.com/TuGraph-family/tugraph-db-demo" target="_blank" rel="noopener noreferrer">https://github.com/TuGraph-family/tugraph-db-demo</a></li>
+<li>根据数据存放目录对应修改import.json里面的DATA_PATH。具体可以参考<a href="/#/docs/utility-tools/data-import">数据导入</a></li>
+<li>启动TuGraph服务后，访问${HOST_IP}:7070，打开web页面，确认数据是否导入成功。</li>
+</ul>
+</li>
+<li>自动创建
+<ul>
+<li>点击<code>新建图项目</code>，选择流浪地球数据，填写图项目配置，系统会自动完成流浪地球场景图项目创建。</li>
+</ul>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="4cypher查询">4.Cypher查询<a href="#4cypher查询" class="hash-link" aria-label="4.Cypher查询的直接链接" title="4.Cypher查询的直接链接">​</a></h2>
+<p>参考cypher文档，在TuGraph的Web页面前端输入Cypher进行查询</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="5使用展示">5.使用展示<a href="#5使用展示" class="hash-link" aria-label="5.使用展示的直接链接" title="5.使用展示的直接链接">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="51数据导入的展示">5.1.数据导入的展示<a href="#51数据导入的展示" class="hash-link" aria-label="5.1.数据导入的展示的直接链接" title="5.1.数据导入的展示的直接链接">​</a></h3>
+<p><img decoding="async" alt="数据导入展示" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/wandering-earth-1-0d55cfd964d4531decde10ca519f0435.png" width="1527" height="1120" class="img_ev3q"></p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="52查询展示">5.2.查询展示<a href="#52查询展示" class="hash-link" aria-label="5.2.查询展示的直接链接" title="5.2.查询展示的直接链接">​</a></h3>
+<p>查询木星危机的所有事件经过</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">MATCH (n)-[e:事件关系]-(m) where e.title=&#x27;木星危机&#x27; RETURN n,e</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><img decoding="async" alt="数据导入展示" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/wandering-earth-2-d6bbcf44b71e4f7e8927ac46e99f8636.png" width="1527" height="1120" class="img_ev3q"></p>
+<p>查询所以危机的相关事件经过</p>
+<div class="language-cypher codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-cypher codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">MATCH (n)-[e1]-(m)-[e2]-(p)</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">where e1.title REGEXP &quot;.*危机&quot; and e2.title REGEXP &quot;.*危机&quot; and e1.title &lt;&gt; e2.title</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">RETURN n,e1,e2,p</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><img decoding="async" alt="数据导入展示" src="/docs-assets/images/tugraph-family.github.io/tugraph-db/assets/images/wandering-earth-3-79833e91472e6b0c46d7d663b964728a.png" width="1527" height="1120" class="img_ev3q"></p></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

@@ -1,0 +1,399 @@
+{
+  "posts": [
+    {
+      "id": 5,
+      "title": "解读 Graph+AI 白皮书：LLM 浪潮下，Graph 尚有何为？",
+      "categories": [
+        "技术解读",
+        "行业资讯"
+      ],
+      "publishTime": "2024-12-10T11:54:00.000+00:00",
+      "digest": "《Graph+AI：大模型浪潮下的图计算》白皮书，在11月2日全国智能计算标准化工作组年会上正式发布。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/L_LhRrpQj00AAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>《Graph+AI：大模型浪潮下的图计算》白皮书，在11月2日全国智能计算标准化工作组年会上正式发布。</p>",
+      "updateTime": "2024-12-10T11:54:00.000+00:00"
+    },
+    {
+      "id": 6,
+      "title": "RAG七十二式：2024年度RAG清单",
+      "categories": [
+        "科研前沿",
+        "技术解读"
+      ],
+      "publishTime": "2024-12-11T13:36:00.000+00:00",
+      "digest": "回顾2024，大模型日新月异，智能体百家争鸣。作为AI应用的重要组成部分，RAG也是“群雄逐鹿，诸侯并起”。年初ModularRAG持续升温、GraphRAG大放异彩，年中开源工具如火如荼、知识图谱再创新机，年末图表理解、多模态RAG又启新征程，简直“你方唱罢我登场”，奇技叠出，不胜枚举！",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/GBpAT7CVdFwAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>回顾2024，大模型日新月异，智能体百家争鸣。作为AI应用的重要组成部分，RAG也是“群雄逐鹿，诸侯并起”。年初ModularRAG持续升温、GraphRAG大放异彩，年中开源工具如火如荼、知识图谱再创新机，年末图表理解、多模态RAG又启新征程，简直“你方唱罢我登场”，奇技叠出，不胜枚举！</p>",
+      "updateTime": "2024-12-11T13:36:00.000+00:00"
+    },
+    {
+      "id": 7,
+      "title": "CCF BDCI大赛 | TuGraph走进重庆邮电大学",
+      "categories": [
+        "活动回顾"
+      ],
+      "publishTime": "2024-11-27T09:23:00.000+00:00",
+      "digest": "11月21日，2024 CCF 大数据与计算智能大赛（简称2024 CCF BDCI）走进重庆邮电大学举办专场技术分享交流会。本次活动由中国计算机学会主办，重庆邮电大学计算机学院/人工智能学院承办，蚂蚁技术研究院、北京算能科技有限公司联合开展。活动邀请到蚂蚁集团、北京算能科技有限公司的多位技术专家，聚焦大赛涉及到的计算机领域热点话题进行主题分享，吸引了70余名学生参与。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/uNyKQrtFdb8AAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>11月21日，2024 CCF 大数据与计算智能大赛（简称2024 CCF BDCI）走进重庆邮电大学举办专场技术分享交流会。本次活动由中国计算机学会主办，重庆邮电大学计算机学院/人工智能学院承办，蚂蚁技术研究院、北京算能科技有限公司联合开展。活动邀请到蚂蚁集团、北京算能科技有限公司的多位技术专家，聚焦大赛涉及到的计算机领域热点话题进行主题分享，吸引了70余名学生参与。</p>",
+      "updateTime": "2024-11-27T09:23:00.000+00:00"
+    },
+    {
+      "id": 8,
+      "title": "活动回顾｜「大模型背景下私域知识库的构建和可信问答」Meetup",
+      "categories": [
+        "活动回顾"
+      ],
+      "publishTime": "2024-11-15T03:56:00.000+00:00",
+      "digest": "本次活动结合三大开源项目——TuGraph 图数据库、OpenSPG 知识图谱、DB-GPT——如何协同发挥作用，帮助用户构建一个从数据存储、语义结构化知识组织，到大模型增强生成的智能私域知识库系统，从而推动数据管理与智能问答的深层次应用。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/p9uYQ7Y_M2kAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>本次活动结合三大开源项目——TuGraph 图数据库、OpenSPG 知识图谱、DB-GPT——如何协同发挥作用，帮助用户构建一个从数据存储、语义结构化知识组织，到大模型增强生成的智能私域知识库系统，从而推动数据管理与智能问答的深层次应用。</p>",
+      "updateTime": "2024-11-15T03:56:00.000+00:00"
+    },
+    {
+      "id": 9,
+      "title": "NeurIPS 论文解读｜经典GNNs是强有力的节点分类基线模型",
+      "categories": [
+        "科研前沿"
+      ],
+      "publishTime": "2024-11-12T10:56:00.000+00:00",
+      "digest": "本文简要介绍了经典图神经网络 (GNNs) 的基准分析研究，发表在 NeurIPS 2024。文章回顾了经典GNNs模型在节点分类任务上的表现，结果发现过去SOTA图学习模型报告的性能优越性可能是由于经典GNNs的超参数配置不佳。通过适当的超参数调整，经典GNNs模型在18个广泛使用的节点分类数据集中的17个上超越了最新的图学习模型。本研究旨在为GNNs的应用和评估带来新的见解。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/BdhgQK6m3oAAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>本文简要介绍了经典图神经网络 (GNNs) 的基准分析研究，发表在 NeurIPS 2024。文章回顾了经典GNNs模型在节点分类任务上的表现，结果发现过去SOTA图学习模型报告的性能优越性可能是由于经典GNNs的超参数配置不佳。通过适当的超参数调整，经典GNNs模型在18个广泛使用的节点分类数据集中的17个上超越了最新的图学习模型。本研究旨在为GNNs的应用和评估带来新的见解。</p>",
+      "updateTime": "2024-11-12T10:56:00.000+00:00"
+    },
+    {
+      "id": 11,
+      "title": "从API到Agent：万字长文洞悉LangChain工程化设计",
+      "categories": [
+        "科研前沿"
+      ],
+      "publishTime": "2024-03-15T09:28:00.000+00:00",
+      "digest": "做好磨练和深入学习的准备，熟练地引导人工智能取得好的结果可能才是未来程序员能体现出来的价值",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/KoTqRrL8BmwAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>做好磨练和深入学习的准备，熟练地引导人工智能取得好的结果可能才是未来程序员能体现出来的价值</p>",
+      "updateTime": "2024-03-15T09:28:00.000+00:00"
+    },
+    {
+      "id": 12,
+      "title": "论文解读｜ECML PKDD 2024 蚂蚁团队发表最新研究成果GraphRPM",
+      "categories": [
+        "科研前沿"
+      ],
+      "publishTime": "2024-10-24T09:14:00.000+00:00",
+      "digest": "论文解读｜ECML PKDD 2024 蚂蚁团队发表最新研究成果GraphRPM",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/-Cb1S68d-asAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>论文解读｜ECML PKDD 2024 蚂蚁团队发表最新研究成果GraphRPM</p>",
+      "updateTime": "2024-10-24T09:14:00.000+00:00"
+    },
+    {
+      "id": 14,
+      "title": "蚂蚁基于图规则挖掘的信贷反欺诈应用入选金融科技创新优秀案例",
+      "categories": [
+        "行业资讯"
+      ],
+      "publishTime": "2024-01-02T01:12:00.000+00:00",
+      "digest": "蚂蚁的信贷反欺诈主动防控应用，基于TuGraph图数据管理平台，在消费信贷反欺诈业务场景中，进行了图技术的大规模生产落地，自动化风控能力提升了25%，发现欺诈行为平均时间减少10倍以上，有效防控了大规模风险的发生。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/_zAnQogmPJgAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>蚂蚁的信贷反欺诈主动防控应用，基于TuGraph图数据管理平台，在消费信贷反欺诈业务场景中，进行了图技术的大规模生产落地，自动化风控能力提升了25%，发现欺诈行为平均时间减少10倍以上，有效防控了大规模风险的发生。</p>",
+      "updateTime": "2024-01-02T01:12:00.000+00:00"
+    },
+    {
+      "id": 15,
+      "title": "TuGraph Analytics交互式图查询：让图所见即所得",
+      "categories": [
+        "产品信息"
+      ],
+      "publishTime": "2024-01-04T12:47:00.000+00:00",
+      "digest": "TuGraph Analytics提供了OLAP图分析能力，实现图上的交互式查询，用户在构图并导入数据之后，可以通过输入GQL语句对图查询分析，并以可视化的方式直观地展示点边结果。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/SZpuTIcF90sAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>TuGraph Analytics提供了OLAP图分析能力，实现图上的交互式查询，用户在构图并导入数据之后，可以通过输入GQL语句对图查询分析，并以可视化的方式直观地展示点边结果。</p>",
+      "updateTime": "2024-01-04T12:47:00.000+00:00"
+    },
+    {
+      "id": 16,
+      "title": "TuGraph Analytics作业监控面板：运行时组件上的高效分析工具",
+      "categories": [
+        "产品信息"
+      ],
+      "publishTime": "2024-01-08T09:36:00.000+00:00",
+      "digest": "",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/ktJaTae5lckAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p></p>",
+      "updateTime": "2024-01-08T09:36:00.000+00:00"
+    },
+    {
+      "id": 17,
+      "title": "TuGraph Analytics图数据集成：表到图的最后一公里",
+      "categories": [
+        "产品信息"
+      ],
+      "publishTime": "2024-02-04T11:36:00.000+00:00",
+      "digest": "TuGraph Analytics为用户提供了到图的一键“数据集成”功能，允许用户可在界面中选择输入表和对应的目标点边，平台会自动化生成对应的DSL代码，实现图数据导入，避免了大量冗长的代码的编写和校对工作。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/i2LpTYvn7y4AAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>TuGraph Analytics为用户提供了到图的一键“数据集成”功能，允许用户可在界面中选择输入表和对应的目标点边，平台会自动化生成对应的DSL代码，实现图数据导入，避免了大量冗长的代码的编写和校对工作。</p>",
+      "updateTime": "2024-02-04T11:36:00.000+00:00"
+    },
+    {
+      "id": 18,
+      "title": "TuGraph 恭祝大家新春快乐！",
+      "categories": [
+        "行业资讯"
+      ],
+      "publishTime": "2024-02-09T01:01:00.000+00:00",
+      "digest": "",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/aLUIQpeKQJwAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p></p>",
+      "updateTime": "2024-02-09T01:01:00.000+00:00"
+    },
+    {
+      "id": 19,
+      "title": "图数据库建设实施的一些建议",
+      "categories": [
+        "技术解读"
+      ],
+      "publishTime": "2024-02-29T09:26:00.000+00:00",
+      "digest": "图数据库实施是一项复杂的工作，需要仔细规划和执行，本文可以帮助您在实施图数据库项目时更加顺利。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/IRHtQqPL7VsAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>图数据库实施是一项复杂的工作，需要仔细规划和执行，本文可以帮助您在实施图数据库项目时更加顺利。</p>",
+      "updateTime": "2024-02-29T09:26:00.000+00:00"
+    },
+    {
+      "id": 20,
+      "title": "新年伊始，TuGraph 荣获多项技术社区荣誉",
+      "categories": [
+        "行业资讯"
+      ],
+      "publishTime": "2024-02-22T11:45:00.000+00:00",
+      "digest": "感谢社区开发者和用户的支持和认可",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/dm_CTbwBavUAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>感谢社区开发者和用户的支持和认可</p>",
+      "updateTime": "2024-02-22T11:45:00.000+00:00"
+    },
+    {
+      "id": 21,
+      "title": "ChatTuGraph：通过大模型“与图对话”",
+      "categories": [
+        "技术解读"
+      ],
+      "publishTime": "2024-03-28T03:37:00.000+00:00",
+      "digest": "大模型的下一代飞跃？",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/gv4bRL6Hh1IAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>大模型的下一代飞跃？</p>",
+      "updateTime": "2024-03-28T03:37:00.000+00:00"
+    },
+    {
+      "id": 22,
+      "title": "活动回顾｜TuGraph 社区 Meetup 北京站演讲内容，附视频和PPT",
+      "categories": [
+        "活动回顾"
+      ],
+      "publishTime": "2024-04-07T09:01:00.000+00:00",
+      "digest": "TuGraph Meetup演讲内容回顾。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/_0MTRYMaH5sAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>TuGraph Meetup演讲内容回顾。</p>",
+      "updateTime": "2024-04-07T09:01:00.000+00:00"
+    },
+    {
+      "id": 23,
+      "title": "【演讲回顾】知识图谱的演进与基于 OpenSPG+TuGraph 的推理实践",
+      "categories": [
+        "活动回顾"
+      ],
+      "publishTime": "2024-04-12T08:58:00.000+00:00",
+      "digest": "本文为蚂蚁集团开发工程师王少飞在TuGraph Meetup北京站的演讲，主要介绍了蚂蚁知识图谱平台经过多年金融领域业务沉淀的知识语义增强可变成框架SPG，及TuGraph作为执行引擎在图谱推理过程的作用。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/juoSSbmDjxcAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>本文为蚂蚁集团开发工程师王少飞在TuGraph Meetup北京站的演讲，主要介绍了蚂蚁知识图谱平台经过多年金融领域业务沉淀的知识语义增强可变成框架SPG，及TuGraph作为执行引擎在图谱推理过程的作用。</p>",
+      "updateTime": "2024-04-12T08:58:00.000+00:00"
+    },
+    {
+      "id": 24,
+      "title": "又一数据库国际标准诞生！GQL 图数据库语言重磅发布",
+      "categories": [
+        "行业资讯"
+      ],
+      "publishTime": "2024-04-17T11:03:00.000+00:00",
+      "digest": "继1987年国际标准化组织(ISO)发布数据库国际标准SQL之后，ISO颁布了第二个数据库查询语言标准——ISO/IEC GQL（图查询语言）标准。GQL作为图数据库领域的“SQL”，能够更好地服务于现代数据管理需求。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/4oqBRLrOKDsAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>继1987年国际标准化组织(ISO)发布数据库国际标准SQL之后，ISO颁布了第二个数据库查询语言标准——ISO/IEC GQL（图查询语言）标准。GQL作为图数据库领域的“SQL”，能够更好地服务于现代数据管理需求。</p>",
+      "updateTime": "2024-04-17T11:03:00.000+00:00"
+    },
+    {
+      "id": 25,
+      "title": "演讲回顾｜TuGraph-DB兼容Neo4j客户端：Bolt 协议设计与实现",
+      "categories": [
+        "活动回顾",
+        "产品信息"
+      ],
+      "publishTime": "2024-04-22T10:09:00.000+00:00",
+      "digest": "本文为蚂蚁集团研发工程师王志勇在TuGraph Meetup北京站的新功能分享，详细的介绍了TuGraph-DB对Bolt协议的设计与实现。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/xg5RT4A7mh4AAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>本文为蚂蚁集团研发工程师王志勇在TuGraph Meetup北京站的新功能分享，详细的介绍了TuGraph-DB对Bolt协议的设计与实现。</p>",
+      "updateTime": "2024-04-22T10:09:00.000+00:00"
+    },
+    {
+      "id": 26,
+      "title": "陈文光：AI时代需要怎样的数据处理技术？",
+      "categories": [
+        "科研前沿"
+      ],
+      "publishTime": "2024-04-25T10:46:00.000+00:00",
+      "digest": "清华大学教授、蚂蚁技术研究院院长 陈文光",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/Xu_JSLeNX3sAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>清华大学教授、蚂蚁技术研究院院长 陈文光</p>",
+      "updateTime": "2024-04-25T10:46:00.000+00:00"
+    },
+    {
+      "id": 27,
+      "title": "深入解读TuGraph计算引擎模型推理系统",
+      "categories": [
+        "技术解读"
+      ],
+      "publishTime": "2024-05-24T09:40:00.000+00:00",
+      "digest": "TuGraph计算引擎模型推理系统将基于迭代计算的图计算框架与模型推理系统相结合，推理系统可自定义推理依赖环境，图迭代计算与推理链路实现隔离。基于共享内存的跨进程通信方式，提高了推理数据交换效率，满足流图近线推理的时效性。在蚂蚁集团内部的实际应用场景中，大幅缩短了模型推理上线的链路与开发时间，用户迭代模型版本更方便快捷。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/4AYjTplp9A4AAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>TuGraph计算引擎模型推理系统将基于迭代计算的图计算框架与模型推理系统相结合，推理系统可自定义推理依赖环境，图迭代计算与推理链路实现隔离。基于共享内存的跨进程通信方式，提高了推理数据交换效率，满足流图近线推理的时效性。在蚂蚁集团内部的实际应用场景中，大幅缩短了模型推理上线的链路与开发时间，用户迭代模型版本更方便快捷。</p>",
+      "updateTime": "2024-05-24T09:40:00.000+00:00"
+    },
+    {
+      "id": 28,
+      "title": "活动回顾｜Rust China Tour 北京站 TuGraph 等项目分享（附视频、资料）",
+      "categories": [
+        "活动回顾"
+      ],
+      "publishTime": "2024-05-28T09:40:00.000+00:00",
+      "digest": "Rust China Tour北京站现场热情满满，TuGraph开发工程师陈逢深详细介绍了他使用Rust语言进行项目研发的经验。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/pEqnTLO3OfwAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>Rust China Tour北京站现场热情满满，TuGraph开发工程师陈逢深详细介绍了他使用Rust语言进行项目研发的经验。</p>",
+      "updateTime": "2024-05-28T09:40:00.000+00:00"
+    },
+    {
+      "id": 29,
+      "title": "墨天轮《2023年中国数据库行业年度分析报告》正式发布！",
+      "categories": [
+        "行业资讯"
+      ],
+      "publishTime": "2024-06-04T08:57:00.000+00:00",
+      "digest": "为明晰发展脉络，把握未来趋势，墨天轮于5月29日正式发布 《2023年中国数据库年度行业分析报告》。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/rVTvSIi4VcwAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>为明晰发展脉络，把握未来趋势，墨天轮于5月29日正式发布 《2023年中国数据库年度行业分析报告》。</p>",
+      "updateTime": "2024-06-04T08:57:00.000+00:00"
+    },
+    {
+      "id": 30,
+      "title": "我们尝试用图计算和大模型，发现足球比赛中的关键“关系”",
+      "categories": [
+        "产品信息"
+      ],
+      "publishTime": "2024-06-17T12:07:00.000+00:00",
+      "digest": "我们用图计算+大模型+图学习，基于球员实力，共同参赛的情况，分析球队实力，换个角度看比赛",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/VQBHSrdc_1MAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>我们用图计算+大模型+图学习，基于球员实力，共同参赛的情况，分析球队实力，换个角度看比赛</p>",
+      "updateTime": "2024-06-17T12:07:00.000+00:00"
+    },
+    {
+      "id": 31,
+      "title": "Vector | Graph：蚂蚁首个开源Graph RAG框架设计解读",
+      "categories": [
+        "技术解读",
+        "科研前沿"
+      ],
+      "publishTime": "2024-06-19T12:23:00.000+00:00",
+      "digest": "检索增强生成（RAG）技术旨在把信息检索与大模型结合，以缓解大模型推理“幻觉”的问题。我们设计了一个通用的开源RAG框架，以兼容未来多样化的基础研究建设和工程化应用诉求。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/7rO1R7n6nJsAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>检索增强生成（RAG）技术旨在把信息检索与大模型结合，以缓解大模型推理“幻觉”的问题。我们设计了一个通用的开源RAG框架，以兼容未来多样化的基础研究建设和工程化应用诉求。</p>",
+      "updateTime": "2024-06-19T12:23:00.000+00:00"
+    },
+    {
+      "id": 32,
+      "title": "TuGraph分布式图数据库上线阿里云市场",
+      "categories": [
+        "产品信息"
+      ],
+      "publishTime": "2024-07-04T09:42:00.000+00:00",
+      "digest": "TuGraph分布式图数据库上线阿里云云市场",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/jaTNRo8gT44AAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>TuGraph分布式图数据库上线阿里云云市场</p>",
+      "updateTime": "2024-07-04T09:42:00.000+00:00"
+    },
+    {
+      "id": 33,
+      "title": "卷起来了！欧洲杯冠军预测！",
+      "categories": [
+        "产品信息"
+      ],
+      "publishTime": "2024-07-05T09:59:00.000+00:00",
+      "digest": "千呼万唤始出来，TuGraph“智猜足球”2024欧洲杯冠军预测结果是......",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/maOVSqElHKIAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>千呼万唤始出来，TuGraph“智猜足球”2024欧洲杯冠军预测结果是......</p>",
+      "updateTime": "2024-07-05T09:59:00.000+00:00"
+    },
+    {
+      "id": 34,
+      "title": "社区贡献 | 新Feature发布：TuGraph-DB支持空间数据类型",
+      "categories": [
+        "技术解读"
+      ],
+      "publishTime": "2024-07-12T06:14:00.000+00:00",
+      "digest": "本文介绍了来自北京大学的TuGraph开源社区开发者孙同学的工作，孙同学基于开源图数据库TuGraph-DB的开发，支持了空间数据类型。文章将从空间数据类型的应用、在TuGraph-DB中的实现以及使用三个方面进行介绍。孙同学的工作丰富了TuGraph-DB功能，因此获得“TuGraph社区年度优秀贡献者”，再次感谢孙同学的贡献，项目功能正在持续完善中，也欢迎更多伙伴加入TuGraph社区一起共建。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/sBztR6xI5AYAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>本文介绍了来自北京大学的TuGraph开源社区开发者孙同学的工作，孙同学基于开源图数据库TuGraph-DB的开发，支持了空间数据类型。文章将从空间数据类型的应用、在TuGraph-DB中的实现以及使用三个方面进行介绍。孙同学的工作丰富了TuGraph-DB功能，因此获得“TuGraph社区年度优秀贡献者”，再次感谢孙同学的贡献，项目功能正在持续完善中，也欢迎更多伙伴加入TuGraph社区一起共建。</p>",
+      "updateTime": "2024-07-12T06:14:00.000+00:00"
+    },
+    {
+      "id": 35,
+      "title": "上万次模型训练，TuGraph准确预测西班牙欧洲杯决赛夺冠",
+      "categories": [
+        "产品信息"
+      ],
+      "publishTime": "2024-07-16T01:02:00.000+00:00",
+      "digest": "上万次模型训练，TuGraph准确预测西班牙欧洲杯决赛夺冠",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/P689QpQ-W9MAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>上万次模型训练，TuGraph准确预测西班牙欧洲杯决赛夺冠</p>",
+      "updateTime": "2024-07-16T01:02:00.000+00:00"
+    },
+    {
+      "id": 36,
+      "title": "论文解读｜GRAG: Graph Retrieval-Augmented Generation",
+      "categories": [
+        "技术解读"
+      ],
+      "publishTime": "2024-07-19T10:10:00.000+00:00",
+      "digest": "本文为Emory University团队的研究成果《GRAG: Graph Retrieval-Augmented Generation》论文解读。",
+      "creatorName": "TuGraph社区",
+      "cover": "https://mdn.alipayobjects.com/huamei_p63okt/afts/img/9--wQ6Vld4kAAAAAAAAAAAAADh8WAQFr/original?hm_biz=tugraph_cms",
+      "content": "<p>本文为Emory University团队的研究成果《GRAG: Graph Retrieval-Augmented Generation》论文解读。</p>",
+      "updateTime": "2024-07-19T10:10:00.000+00:00"
+    }
+  ],
+  "source": "tugraph.tech snapshot for offline fallback"
+}

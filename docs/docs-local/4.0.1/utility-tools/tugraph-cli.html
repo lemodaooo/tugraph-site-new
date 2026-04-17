@@ -1,0 +1,157 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Tugraph CLI</title><link rel="stylesheet" href="../docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>Tugraph CLI</h1></header>
+<blockquote>
+<p>This document mainly introduces the CLI tool lgraph_cypher of TuGraph.</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1instructions">1.Instructions<a href="#1instructions" class="hash-link" aria-label="1.Instructions的直接链接" title="1.Instructions的直接链接">​</a></h2>
+<p>The TuGraph release comes with a query client named &#x27;lgraph_cypher&#x27; that can be used to submit OpenCypher requests to the TuGraph server. The &#x27;lgraph_cypher&#x27; client has two execution modes: single command mode and interactive mode.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="single-command-mode">Single command mode<a href="#single-command-mode" class="hash-link" aria-label="Single command mode的直接链接" title="Single command mode的直接链接">​</a></h2>
+<p>In single-command mode, &#x27;lgraph_cypher&#x27; can be used to submit a single Cypher query and print the result directly to the terminal. The printed result can also be easily redirected to a specified file. This is handy when users need to get a lot of results from the server and save them in files.</p>
+<p>In this mode, the &#x27;lgraph_cypher&#x27; tool has the following options:</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="command-line-parameters">Command line Parameters:<a href="#command-line-parameters" class="hash-link" aria-label="Command line Parameters:的直接链接" title="Command line Parameters:的直接链接">​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Parameter</th><th>Type</th><th>Instructions</th></tr></thead><tbody><tr><td>--help</td><td>\</td><td>List all parameters and descriptions.</td></tr><tr><td>-example</td><td>\</td><td>List the command instances.</td></tr><tr><td>-c</td><td>string</td><td>A database configuration file used to obtain ip and port information.</td></tr><tr><td>-h</td><td>string</td><td>Database server IP address. Omit this parameter if you have a configuration file. The default value is&#x27; 127.0.0.1 &#x27;</td></tr><tr><td>-p</td><td>string</td><td>Database server port. Omit this parameter if you have a configuration file. The default value is 7071</td></tr><tr><td>-u</td><td>string</td><td>User name for logging in to the database.</td></tr><tr><td>-P</td><td>string</td><td>Password for logging in to the database.</td></tr><tr><td>-f</td><td>string</td><td>Contains the path to a single Cypher query single text file.</td></tr><tr><td>-s</td><td>string</td><td>Single-line cypher query command. Start and end with <code>&quot;</code>.</td></tr><tr><td>-t</td><td>int</td><td>Specifies the server timeout threshold for cypher queries. The default value is 150 seconds.</td></tr><tr><td>-format</td><td>string</td><td>Query result display mode. Supports two formats: &#x27;plain&#x27; and &#x27;table&#x27;. The &#x27;plain&#x27; format prints the query results in a single column. The &#x27;table&#x27; format displays the query results in a tabular format. The default value is&#x27; table &#x27;</td></tr></tbody></table>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="examples">Examples:<a href="#examples" class="hash-link" aria-label="Examples:的直接链接" title="Examples:的直接链接">​</a></h3>
+<p><strong>cypher command file query:</strong></p>
+<div class="language-powershell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-powershell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">$ ./lgraph_cypher.py -c /home/usr/lgraph_standalone.json -u user -P password -f /home/usr/cypher.json</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><strong>cypher command single-sentence query:</strong></p>
+<div class="language-powershell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-powershell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">$ ./lgraph_cypher.py -c /home/usr/lgraph_standalone.json -u user -P password -s &quot;MATCH (n) RETURN n&quot;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="interactive-mode">Interactive mode<a href="#interactive-mode" class="hash-link" aria-label="Interactive mode的直接链接" title="Interactive mode的直接链接">​</a></h2>
+<p>&#x27;lgraph_cypher&#x27; can also be run in interactive mode. In interactive mode, the client stays connected to the server and interacts with the user in read-evaluate-print-loop.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="enter-lgraph_cypher-interaction-mode">Enter lgraph_cypher interaction mode:<a href="#enter-lgraph_cypher-interaction-mode" class="hash-link" aria-label="Enter lgraph_cypher interaction mode:的直接链接" title="Enter lgraph_cypher interaction mode:的直接链接">​</a></h3>
+<p>If no &#x27;-f&#x27; or &#x27;-s&#x27; command line option added, &#x27;lgraph_cypher&#x27; will enter interactive mode when running. how to use it:</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">$ ./lgraph_cypher.py -c /home/usr/lgraph_standalone.json -u admin -P 73@TuGraph</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>If the login is successful, the corresponding login success message will be displayed:</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">**********************************************************************</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">*                  TuGraph Graph Database X.Y.Z                      *</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">*                                                                    *</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">*        Copyright(C) 2018 Ant Group. All rights reserved.           *</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">*                                                                    *</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">**********************************************************************</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">login success</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">----------------------------------</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">Host: 127.0.0.1</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">Port: 7071</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">Username: admin</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">----------------------------------</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">type &quot;:help&quot; to see all commands.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">&gt;</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Now we also provide an interactive shell for users to enter Cypher queries or use the &#x27;:help&#x27; command to check for available commands.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="command-description">Command Description<a href="#command-description" class="hash-link" aria-label="Command Description的直接链接" title="Command Description的直接链接">​</a></h3>
+<p>In addition to the Cypher query, the shell of &#x27;lgraph_cypher&#x27; accepts the following commands:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Command</th><th>Parameters</th><th>instructions</th></tr></thead><tbody><tr><td>:help</td><td>\</td><td>Displays the server information and the corresponding description of all commands.</td></tr><tr><td>:db_info</td><td>\</td><td>Query the current server status. /db/info for the corresponding REST API.</td></tr><tr><td>:clear</td><td>\</td><td>Clear the screen.</td></tr><tr><td>:use</td><td>{Graph Name}</td><td>The graph specified with this name defaults to <code>default</code></td></tr><tr><td>:source</td><td><code>-t {Query the timeout value} -f {The query file}</code></td><td>cypher command file query in interactive mode. The default timeout threshold is 150 seconds. Query file format reference No interactive query parameters.</td></tr><tr><td>:exit</td><td>\</td><td>Exit interactive mode and return to the original command line.</td></tr><tr><td>:format</td><td><code>plain</code> or <code>table</code></td><td>Change the display mode of cypher query results. Support &#x27;plain&#x27; and &#x27;table&#x27; modes.</td></tr><tr><td>:save all/command/result</td><td><code>-f {The file path}</code> <code>{Cypher}</code></td><td>The cypher command (command), query result (result) or both (all) are stored. The default location is&#x27; /saved_cypher.txt &#x27;</td></tr></tbody></table>
+<p><strong>Note:</strong></p>
+<ul>
+<li>Each command should start with a colon <code>:</code>.</li>
+</ul>
+<p><strong>:save command example :</strong></p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">:save all -f /home/usr/saved.txt match (n) where return n, n.name limit 1000</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="cypher-query-command">cypher query command:<a href="#cypher-query-command" class="hash-link" aria-label="cypher query command:的直接链接" title="cypher query command:的直接链接">​</a></h3>
+<p>In interactive mode, users can also directly input a single sentence cypher command for query, with &quot;&#x27;; ` &quot;end. Enter commands that are case insensitive. Here&#x27;s an example:</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">login success</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">&gt;MATCH (n) RETURN n, n.name;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">+---+---+-------------+</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">|   | n |n.name       |</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">+---+---+-------------+</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">| 0 | 0 |david        |</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">| 1 | 1 |Ann          |</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">| 2 | 2 |first movie  |</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">| 3 | 3 |Andres       |</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">+---+---+-------------+</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">time spent: 0.000520706176758</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">size of query: 4</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">&gt;</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p><code>lgraph_cypher</code> supports multi-line input when typing commands. Users can use the <code>ENTER</code> key to type long query statements into multiple lines. In the case of multi-line input, the beginning of the command line will change from <code>&gt;</code> to <code>=&gt;</code>, and the user can continue to type the rest of the query.</p>
+<p>Example:</p>
+<div class="codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">login success</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">&gt;MATCH (n)</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">=&gt;WHERE n.uid=&#x27;M11&#x27;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">=&gt;RETURN n, n.name;</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="复制代码到剪贴板" title="复制" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="auxiliary-features">Auxiliary Features:<a href="#auxiliary-features" class="hash-link" aria-label="Auxiliary Features:的直接链接" title="Auxiliary Features:的直接链接">​</a></h3>
+<p><strong>Input History:</strong> Press the up and down arrow keys in interactive mode to display the input history.</p>
+<p><strong>Auto Completion:</strong> lgraph_cypher will automatically complete based on the input history. In the event of a completion prompt, pressing the right arrow key will automatically complete the command.</p></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

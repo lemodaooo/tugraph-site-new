@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>名词解释</title><link rel="stylesheet" href="docs-theme.css"></head><body><main class="doc-page"><article class="doc-article"><div class="theme-doc-markdown markdown"><header><h1>名词解释</h1></header>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="1图技术">1.图技术<a href="#1图技术" class="hash-link" aria-label="1.图技术的直接链接" title="1.图技术的直接链接">​</a></h2>
+<blockquote>
+<p><strong>图计算</strong>：广义图计算，技术上包括图查询、图分析、图学习；狭义图计算，包括图计算任务和图分析。</p>
+</blockquote>
+<blockquote>
+<p><strong>图查询</strong>：指图数据库的查询能力，通常通过Cypher/ISO GQL等查询语言实现。</p>
+</blockquote>
+<blockquote>
+<p><strong>图分析</strong>：侧重于对全图数据的算法分析、模式分析等。</p>
+</blockquote>
+<blockquote>
+<p><strong>图学习</strong>：与图神经网络、图机器学习含义相同。</p>
+</blockquote>
+<blockquote>
+<p><strong>图智能</strong>：等于广义图计算，包括图数据库、图分析、图学习，通常用于概念推广，不用于产品。</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="2图产品">2.图产品<a href="#2图产品" class="hash-link" aria-label="2.图产品的直接链接" title="2.图产品的直接链接">​</a></h2>
+<blockquote>
+<p><strong>图计算系统</strong>：一般包括图数据库、图分析系统、图学习系统，有时也特指图分析系统。</p>
+</blockquote>
+<blockquote>
+<p><strong>图数据库</strong>：侧重于对图数据的增删改查、事务性操作等，如TuGraph DB、Neo4j、JanusGraph等。</p>
+</blockquote>
+<blockquote>
+<p><strong>图分析系统</strong>：解决图分析问题，可以细分为流水图分析、离线图分析，如TuGraph Analytics、GraphX等。</p>
+</blockquote>
+<blockquote>
+<p><strong>图学习系统</strong>：解决图学习问题，比如TuGraph Learn、DGL等。</p>
+</blockquote>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="3具体概念">3.具体概念<a href="#3具体概念" class="hash-link" aria-label="3.具体概念的直接链接" title="3.具体概念的直接链接">​</a></h2>
+<blockquote>
+<p><strong>Vertex</strong>：点，也叫顶点，也指 Vertex Value。尽量避免Node（结点、节点）的叫法，一般用Node表示服务器个数，容易叫混。结点指结合、交结、交叉的意思；节点可以指一个时间线上的里程碑（关键节点）或计算机系统里的一个处理实体（如计算机网络里的一台服务器）。</p>
+</blockquote>
+<blockquote>
+<p><strong>Edge</strong>：边，也指 Edge Value。</p>
+</blockquote>
+<blockquote>
+<p><strong>Vertex Label</strong>：点类型，也叫 Vertex Type。</p>
+</blockquote>
+<blockquote>
+<p><strong>Edge Label</strong>：边类型，也叫 Edge Type。</p>
+</blockquote>
+<blockquote>
+<p><strong>Degree</strong>：度，入度/出度，表示一个点的入边、出边的条数。注意，在非图论的场景中，往往把“跳”也称作“度”。</p>
+</blockquote>
+<blockquote>
+<p><strong>Hop</strong>：跳，表示一个点到另一个点之间的路径经过的点数（不含起点、含终点）。算法性能测试里K-Hop即为此义。</p>
+</blockquote></div></article></main><script>document.querySelectorAll('a').forEach(function(a){var href=a.getAttribute('href')||'';if(href.startsWith('http')){a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer')}if(href.startsWith('/#/docs/')){a.setAttribute('target','_top')}});</script></body></html>

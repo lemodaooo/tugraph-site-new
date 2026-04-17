@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Partners Circle Animation</title>
+    <style>
+      :root {
+        --signal-blue: #41b2ff;
+        --signal-blue-glow: rgba(65, 178, 255, 0.6);
+        --signal-muted-dot: rgba(255, 255, 255, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        font-family: Inter, sans-serif;
+      }
+
+      .signal-stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        padding: 24px 0;
+      }
+
+      .signal-system {
+        --system-size: min(calc(100vw - 32px), calc(100vh - 48px), 520px);
+        --center-x: calc(var(--system-size) * 0.5);
+        --center-y: calc(var(--system-size) * 0.5);
+        position: relative;
+        width: var(--system-size);
+        height: var(--system-size);
+      }
+
+      .signal-axis,
+      .signal-ambient,
+      .signal-orbit,
+      .signal-rotator,
+      .signal-marker-orbit {
+        position: absolute;
+        left: var(--center-x);
+        top: var(--center-y);
+        transform: translate(-50%, -50%);
+      }
+
+      .signal-orbit {
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .signal-orbit--outer {
+        width: calc(var(--system-size) * 0.92);
+        height: calc(var(--system-size) * 0.92);
+        border: 0.8px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .signal-orbit--outer-secondary {
+        width: calc(var(--system-size) * 0.98);
+        height: calc(var(--system-size) * 0.98);
+        border: 0.8px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .signal-orbit--dashed {
+        width: calc(var(--system-size) * 0.72);
+        height: calc(var(--system-size) * 0.72);
+        border: 0.8px dashed rgba(255, 255, 255, 0.12);
+      }
+
+      .signal-orbit--inner {
+        width: calc(var(--system-size) * 0.54);
+        height: calc(var(--system-size) * 0.54);
+        border: 0.8px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .signal-rotator {
+        --start-rotation: 0deg;
+        width: calc(var(--system-size) * 0.98);
+        height: calc(var(--system-size) * 0.98);
+        transform-origin: center;
+        z-index: 3;
+      }
+
+      .signal-rotator--1 {
+        --start-rotation: 15deg;
+        --orbit-size: 0.92;
+        animation: signal-spin 26s linear infinite;
+      }
+
+      .signal-rotator--2 {
+        --start-rotation: 95deg;
+        --orbit-size: 0.78;
+        animation: signal-spin-reverse 33s linear infinite;
+      }
+
+      .signal-rotator--3 {
+        --start-rotation: 160deg;
+        --orbit-size: 0.85;
+        animation: signal-spin 29s linear infinite;
+      }
+
+      .signal-rotator--4 {
+        --start-rotation: 245deg;
+        --orbit-size: 0.72;
+        animation: signal-spin-reverse 37s linear infinite;
+      }
+
+      .signal-rotator--5 {
+        --start-rotation: 310deg;
+        --orbit-size: 0.88;
+        animation: signal-spin 31s linear infinite;
+      }
+
+      .signal-rotator--1,
+      .signal-rotator--2,
+      .signal-rotator--3,
+      .signal-rotator--4,
+      .signal-rotator--5 {
+        width: calc(var(--system-size) * var(--orbit-size));
+        height: calc(var(--system-size) * var(--orbit-size));
+      }
+
+      .signal-satellite {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(65, 178, 255, 0.4);
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 50% 45%, rgba(65, 178, 255, 0.08), rgba(2, 4, 6, 0.96) 70%),
+          rgba(2, 4, 6, 0.92);
+        box-shadow:
+          inset 0 0 0 1px rgba(65, 178, 255, 0.14),
+          0 0 26px rgba(0, 0, 0, 0.42);
+        transform: translate(-50%, -50%);
+        z-index: 4;
+      }
+
+      .signal-satellite svg {
+        --icon-rotation-offset: 0deg;
+        fill: var(--signal-blue);
+        stroke: none;
+        filter: drop-shadow(0 0 10px rgba(65, 178, 255, 0.3));
+        transform-origin: center;
+        transform-box: fill-box;
+      }
+
+      .signal-satellite--1,
+      .signal-satellite--2,
+      .signal-satellite--3,
+      .signal-satellite--4,
+      .signal-satellite--5 {
+        width: clamp(40px, 5.7vw, 49px);
+        height: clamp(40px, 5.7vw, 49px);
+      }
+
+      .signal-satellite--1 svg,
+      .signal-satellite--2 svg,
+      .signal-satellite--3 svg,
+      .signal-satellite--4 svg,
+      .signal-satellite--5 svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .signal-satellite--3 svg,
+      .signal-satellite--5 svg {
+        --icon-rotation-offset: 180deg;
+      }
+
+      .signal-rotator--1 .signal-satellite svg {
+        animation: signal-counter-spin 26s linear infinite;
+      }
+
+      .signal-rotator--2 .signal-satellite svg {
+        animation: signal-counter-spin-reverse 33s linear infinite;
+      }
+
+      .signal-rotator--3 .signal-satellite svg {
+        animation: signal-counter-spin 29s linear infinite;
+      }
+
+      .signal-rotator--4 .signal-satellite svg {
+        animation: signal-counter-spin-reverse 37s linear infinite;
+      }
+
+      .signal-rotator--5 .signal-satellite svg {
+        animation: signal-counter-spin 31s linear infinite;
+      }
+
+      .signal-marker-orbit {
+        --start-rotation: 0deg;
+        transform-origin: center;
+        z-index: 1;
+      }
+
+      .signal-marker-orbit--inner {
+        width: calc(var(--system-size) * 0.54);
+        height: calc(var(--system-size) * 0.54);
+        --start-rotation: 45deg;
+        animation: signal-spin 12s linear infinite;
+      }
+
+      .signal-marker-orbit--outer-top {
+        width: calc(var(--system-size) * 0.72);
+        height: calc(var(--system-size) * 0.72);
+        --start-rotation: 120deg;
+        animation: signal-spin-reverse 20s linear infinite;
+      }
+
+      .signal-marker-orbit--outer-bottom {
+        width: calc(var(--system-size) * 0.92);
+        height: calc(var(--system-size) * 0.92);
+        --start-rotation: 240deg;
+        animation: signal-spin 16s linear infinite;
+      }
+
+      .signal-marker {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        display: block;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+      }
+
+      .signal-marker--active {
+        width: 4px;
+        height: 4px;
+        background: var(--signal-blue);
+        box-shadow: 0 0 18px var(--signal-blue-glow);
+      }
+
+      .signal-marker--muted {
+        width: 4px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.65);
+      }
+
+      @keyframes signal-spin {
+        from {
+          transform: translate(-50%, -50%) rotate(var(--start-rotation));
+        }
+
+        to {
+          transform: translate(-50%, -50%) rotate(calc(var(--start-rotation) + 360deg));
+        }
+      }
+
+      @keyframes signal-spin-reverse {
+        from {
+          transform: translate(-50%, -50%) rotate(calc(var(--start-rotation) + 360deg));
+        }
+
+        to {
+          transform: translate(-50%, -50%) rotate(var(--start-rotation));
+        }
+      }
+
+      @keyframes signal-counter-spin {
+        from {
+          transform: rotate(calc(180deg - var(--start-rotation) + var(--icon-rotation-offset)));
+        }
+
+        to {
+          transform: rotate(calc(180deg - var(--start-rotation) + var(--icon-rotation-offset) - 360deg));
+        }
+      }
+
+      @keyframes signal-counter-spin-reverse {
+        from {
+          transform: rotate(calc(180deg - var(--start-rotation) + var(--icon-rotation-offset) - 360deg));
+        }
+
+        to {
+          transform: rotate(calc(180deg - var(--start-rotation) + var(--icon-rotation-offset)));
+        }
+      }
+
+      .partners-signal-logo {
+        position: absolute;
+        left: var(--center-x);
+        top: var(--center-y);
+        transform: translate(-50%, -50%);
+        z-index: 5;
+        display: block;
+        pointer-events: none;
+        width: min(calc(68% * 0.56), 134.4px);
+        max-width: 134.4px;
+        aspect-ratio: 1024 / 202;
+        background-color: transparent;
+        background-image: url("../../images/site/partners-circle-tugraph-logo.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+      }
+
+      @media (max-width: 640px) {
+        .signal-stage {
+          padding: 16px 0;
+        }
+
+        .signal-system {
+          --system-size: min(calc(100vw - 24px), calc(100vh - 40px), 360px);
+        }
+
+        .partners-signal-logo {
+          width: min(calc(58% * 0.56), 100.8px);
+          max-width: 100.8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="signal-stage" aria-hidden="true">
+      <div class="signal-system">
+        <div class="signal-orbit signal-orbit--outer"></div>
+        <div class="signal-orbit signal-orbit--outer-secondary"></div>
+        <div class="signal-orbit signal-orbit--dashed"></div>
+        <div class="signal-orbit signal-orbit--inner"></div>
+
+        <div class="signal-rotator signal-rotator--1">
+          <div class="signal-satellite signal-satellite--1">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true" fill="currentColor">
+              <path d="M13.9506 2H20C20.5523 2 21 2.44772 21 3V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V12.9506C3.32891 12.9833 3.6625 13 4 13C9.52285 13 14 8.52285 14 3C14 2.6625 13.9833 2.32891 13.9506 2ZM15 16V18H17V16H15ZM11.9381 2C11.979 2.32759 12 2.66134 12 3C12 7.41828 8.41828 11 4 11C3.66134 11 3.32759 10.979 3 10.9381V3C3 2.44772 3.44772 2 4 2H11.9381Z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="signal-rotator signal-rotator--2">
+          <div class="signal-satellite signal-satellite--2">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true" fill="currentColor">
+              <path d="M16.5717 8.02749C16.8469 7.4078 16.9998 6.72176 16.9998 6C16.9998 3.23858 14.7612 1 11.9998 1C9.23839 1 6.99981 3.23858 6.99981 6C6.99981 8.58261 8.95785 10.7079 11.4704 10.9723C12.6858 9.24029 14.576 8.20785 16.5717 8.02749ZM13.1542 17.9462C13.996 16.1276 14.047 13.9741 13.1547 12.0554C14.6399 10.0118 17.4591 9.37883 19.6956 10.6701L19.6957 10.67C22.0871 12.0508 22.9064 15.1086 21.5257 17.5C20.145 19.8915 17.087 20.7109 14.6956 19.3302C14.0707 18.9694 13.5532 18.4942 13.1542 17.9462ZM6.27311 10.0269C7.42726 11.6652 9.26672 12.786 11.3746 12.9726C12.4016 15.2807 11.5401 18.0388 9.30357 19.3301C6.91211 20.7108 3.85415 19.8914 2.47344 17.5C1.09273 15.1085 1.91211 12.0505 4.30357 10.6698C4.92851 10.309 5.59897 10.0984 6.27311 10.0269Z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="signal-rotator signal-rotator--3">
+          <div class="signal-satellite signal-satellite--3">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true" fill="currentColor">
+              <path d="M9 2C13.0675 2 16.426 5.03562 16.9337 8.96494L19.1842 12.5037C19.3324 12.7367 19.3025 13.0847 18.9593 13.2317L17 14.071V17C17 18.1046 16.1046 19 15 19H13.001L13 22H4L4.00025 18.3061C4.00033 17.1252 3.56351 16.0087 2.7555 15.0011 1.65707 13.6313 1 11.8924 1 10 1 5.58172 4.58172 2 9 2ZM21.1535 18.1024 19.4893 16.9929C20.4436 15.5642 21 13.8471 21 12.0001 21 10.153 20.4436 8.4359 19.4893 7.00722L21.1535 5.89771C22.32 7.64386 23 9.74254 23 12.0001 23 14.2576 22.32 16.3562 21.1535 18.1024Z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="signal-rotator signal-rotator--4">
+          <div class="signal-satellite signal-satellite--4">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true" fill="currentColor">
+              <path d="M2.04932 12.9999H7.52725C7.70624 16.2688 8.7574 19.3053 10.452 21.8809C5.98761 21.1871 2.5001 17.5402 2.04932 12.9999ZM2.04932 10.9999C2.5001 6.45968 5.98761 2.81276 10.452 2.11902C8.7574 4.69456 7.70624 7.73111 7.52725 10.9999H2.04932ZM21.9506 10.9999H16.4726C16.2936 7.73111 15.2425 4.69456 13.5479 2.11902C18.0123 2.81276 21.4998 6.45968 21.9506 10.9999ZM21.9506 12.9999C21.4998 17.5402 18.0123 21.1871 13.5479 21.8809C15.2425 19.3053 16.2936 16.2688 16.4726 12.9999H21.9506ZM9.53068 12.9999H14.4692C14.2976 15.7828 13.4146 18.3732 11.9999 20.5915C10.5852 18.3732 9.70229 15.7828 9.53068 12.9999ZM9.53068 10.9999C9.70229 8.21709 10.5852 5.62672 11.9999 3.40841C13.4146 5.62672 14.2976 8.21709 14.4692 10.9999H9.53068Z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="signal-rotator signal-rotator--5">
+          <div class="signal-satellite signal-satellite--5">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true" fill="currentColor">
+              <path d="M17 7C13.5705 7 10.6449 9.15804 9.50734 12.1903L11.3805 12.8927C12.2337 10.6185 14.4278 9 17 9C17.6983 9 18.3687 9.11928 18.992 9.33857C21.3265 10.16 23 12.3846 23 15C23 18.3137 20.3137 21 17 21H7C3.68629 21 1 18.3137 1 15C1 12.3846 2.67346 10.16 5.00804 9.33857C5.0027 9.22639 5 9.11351 5 9C5 5.13401 8.13401 2 12 2C15.242 2 17.9693 4.20399 18.7652 7.19539C18.1973 7.0675 17.6065 7 17 7Z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="signal-marker-orbit signal-marker-orbit--inner">
+          <span class="signal-marker signal-marker--active"></span>
+        </div>
+        <div class="signal-marker-orbit signal-marker-orbit--outer-top">
+          <span class="signal-marker signal-marker--muted"></span>
+        </div>
+        <div class="signal-marker-orbit signal-marker-orbit--outer-bottom">
+          <span class="signal-marker signal-marker--muted"></span>
+        </div>
+        <div class="signal-marker-orbit signal-marker-orbit--inner" style="--start-rotation: 192deg; animation-delay: -3.2s;">
+          <span class="signal-marker signal-marker--muted"></span>
+        </div>
+        <div class="signal-marker-orbit signal-marker-orbit--outer-top" style="--start-rotation: 18deg; animation-delay: -7.5s;">
+          <span class="signal-marker signal-marker--active"></span>
+        </div>
+        <div class="signal-marker-orbit signal-marker-orbit--outer-bottom" style="--start-rotation: 318deg; animation-delay: -5.1s;">
+          <span class="signal-marker signal-marker--muted"></span>
+        </div>
+
+        <div class="partners-signal-logo" aria-hidden="true"></div>
+
+      </div>
+    </div>
+  </body>
+</html>
